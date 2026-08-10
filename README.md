@@ -8,7 +8,7 @@
 
 <p align="center">
   Stable, speakable source addresses for Svelte interfaces.<br />
-  <a href="https://ehsuun.github.io/callsign/">Interactive demo</a> ·
+  <a href="https://callsign-ui.github.io/callsign/">Interactive demo</a> ·
   <a href="#install">Install</a> ·
   <a href="./docs/design.md">Design contract</a>
 </p>
@@ -63,7 +63,7 @@ Svelte 5 with Vite.
 Until the first registry release, install the public Git repository directly:
 
 ```sh
-npm install --save-dev git+https://github.com/ehsuun/callsign.git
+npm install --save-dev git+https://github.com/callsign-ui/callsign.git
 ```
 
 The install also places Callsign's agent-neutral skill at
@@ -103,7 +103,7 @@ source:
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import config from './.callsign/config.json';
-import { callsign } from '@ehsuun/callsign/vite';
+import { callsign } from '@callsign-ui/callsign/vite';
 
 const projectRoot = process.cwd();
 
@@ -123,7 +123,7 @@ Mount the inspector from a development-only application bootstrap:
 
 ```ts
 if (import.meta.env.DEV) {
-  const { startCallsignInspector } = await import('@ehsuun/callsign/svelte');
+  const { startCallsignInspector } = await import('@callsign-ui/callsign/svelte');
   const stopCallsign = startCallsignInspector();
 }
 ```
