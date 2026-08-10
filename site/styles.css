@@ -282,16 +282,16 @@ h1 {
 .sample-route:hover { border-color: var(--paper); }
 
 [data-demo-target] { transition: outline-color 120ms ease; }
-.demo-column.is-active [data-demo-target] { cursor: crosshair; }
+body.is-inspecting [data-demo-target] { cursor: crosshair; }
 
 .inspect-outline {
-  position: absolute;
-  z-index: 5;
+  position: fixed;
+  z-index: 100;
   display: none;
   border: 1px solid var(--signal);
   pointer-events: none;
 }
-.demo-column.is-active .inspect-outline { display: block; }
+body.is-inspecting .inspect-outline { display: block; }
 .inspect-outline.is-pinned { border-width: 2px; }
 .inspect-label {
   position: absolute;
@@ -307,6 +307,7 @@ h1 {
   letter-spacing: .04em;
 }
 .inspect-outline.label-below .inspect-label { top: calc(100% + 6px); bottom: auto; }
+.inspect-outline.label-align-right .inspect-label { left: auto; right: -1px; }
 
 .resolver {
   min-height: 92px;
