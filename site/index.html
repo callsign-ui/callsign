@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0b09" />
+  <meta name="theme-color" content="#f7f4ee" />
   <meta name="description" content="Callsign gives every authored Svelte interface element a stable, speakable name." />
   <title>Callsign — every element has a name</title>
   <link rel="icon" href="./callsign-mark.svg" type="image/svg+xml" />
@@ -47,32 +47,34 @@
           </div>
 
           <div class="demo-stage" id="demo-stage">
-            <div class="sample-app" aria-label="Example music control interface">
+            <div class="sample-app" aria-label="Example Callsign review interface">
               <div class="sample-topline">
                 <div>
-                  <span class="sample-kicker">SESSION / 02</span>
-                  <strong data-demo-target data-address="cedar orbit title" data-source="src/lib/SessionTitle.svelte" data-line="14:3">Night Transit</strong>
+                  <span class="sample-kicker">REVIEW / ACTIVE</span>
+                  <strong data-demo-target data-address="cedar orbit title" data-source="src/lib/ReviewTitle.svelte" data-line="14:3">Interface review</strong>
                 </div>
-                <button class="sample-icon" type="button" aria-label="More session options" data-demo-target data-address="linen menu button" data-source="src/lib/SessionMenu.svelte" data-line="9:2">•••</button>
+                <button class="sample-icon" type="button" aria-label="More review options" data-demo-target data-address="linen menu button" data-source="src/lib/ReviewMenu.svelte" data-line="9:2">•••</button>
               </div>
 
-              <div class="waveform" data-demo-target data-address="silver pulse display" data-source="src/lib/Waveform.svelte" data-line="31:2" aria-label="Audio waveform">
-                <i style="--h: 26%"></i><i style="--h: 55%"></i><i style="--h: 38%"></i><i style="--h: 82%"></i><i style="--h: 63%"></i><i style="--h: 95%"></i><i style="--h: 48%"></i><i style="--h: 73%"></i><i style="--h: 34%"></i><i style="--h: 88%"></i><i style="--h: 59%"></i><i style="--h: 42%"></i><i style="--h: 78%"></i><i style="--h: 52%"></i><i style="--h: 69%"></i><i style="--h: 31%"></i><i style="--h: 61%"></i><i style="--h: 44%"></i><i style="--h: 84%"></i><i style="--h: 36%"></i><i style="--h: 72%"></i><i style="--h: 49%"></i><i style="--h: 91%"></i><i style="--h: 56%"></i>
+              <div class="source-index" data-demo-target data-address="silver index panel" data-source="src/lib/SourceIndex.svelte" data-line="31:2" aria-label="Indexed interface elements">
+                <div><span>Header.svelte</span><strong>03 NAMES</strong></div>
+                <div><span>ProjectCard.svelte</span><strong>12 NAMES</strong></div>
+                <div><span>Inspector.svelte</span><strong>08 NAMES</strong></div>
               </div>
 
               <div class="sample-controls">
-                <label data-demo-target data-address="amber tempo field" data-source="src/lib/TempoField.svelte" data-line="26:4">
-                  <span>TEMPO</span>
-                  <input type="text" value="128.00" readonly aria-label="Tempo" />
+                <label data-demo-target data-address="amber status field" data-source="src/lib/SourceCount.svelte" data-line="26:4">
+                  <span>INDEXED</span>
+                  <input type="text" value="23 elements" readonly aria-label="Indexed elements" />
                 </label>
-                <label data-demo-target data-address="cobalt level meter" data-source="src/lib/LevelMeter.svelte" data-line="18:2">
-                  <span>LEVEL</span>
-                  <output>−06.2 dB</output>
+                <label data-demo-target data-address="cobalt collision meter" data-source="src/lib/CollisionCount.svelte" data-line="18:2">
+                  <span>COLLISIONS</span>
+                  <output>0 found</output>
                 </label>
               </div>
 
               <button class="sample-route" type="button" data-demo-target data-address="garden route action" data-source="src/lib/RouteAction.svelte" data-line="22:2">
-                <span>Route output</span><span aria-hidden="true">↗</span>
+                <span>Open source index</span><span aria-hidden="true">↗</span>
               </button>
             </div>
 
@@ -83,7 +85,7 @@
 
           <div class="resolver" aria-live="polite">
             <div class="resolver-command"><span>$</span> callsign resolve “<strong id="resolved-address">cedar orbit title</strong>”</div>
-            <div class="resolver-result"><span>→</span><code id="resolved-source">src/lib/SessionTitle.svelte:14:3</code></div>
+            <div class="resolver-result"><span>→</span><code id="resolved-source">src/lib/ReviewTitle.svelte:14:3</code></div>
           </div>
           <p class="demo-disclosure">A browser-only model of the review flow. Source indexing runs locally in your Vite development server.</p>
         </div>
