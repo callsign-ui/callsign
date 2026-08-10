@@ -43,7 +43,8 @@ export default defineConfig({
     uiReference({
       ...config,
       projectRoot,
-      sourceRoot: resolve(projectRoot, 'src')
+	  sourceRoot: resolve(projectRoot, 'src'),
+	  runtimeSourceRoot: projectRoot
     })
   ]
 });
@@ -75,6 +76,9 @@ longer displaying that page.
 - Svelte 5 and Vite are supported.
 - The source index is generated at dev-server startup and updated per changed
   Svelte file during HMR.
+- `sourceRoot` is the directory scanned for authored Svelte files.
+  `runtimeSourceRoot` is the base Svelte uses for relative development metadata;
+  in a normal Vite application it is the application root.
 - Runtime lookup is a direct in-memory map read.
 - Generated source and runtime indexes belong in `.gitignore`.
 - Three-word addresses are stable for the same source coordinate, address

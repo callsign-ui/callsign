@@ -19,6 +19,10 @@ The address identifies authored source. Browser routes, rectangles, sessions,
 hover order, and repeated rendered instances are optional runtime evidence and
 never participate in source identity.
 
+The Svelte adapter keeps two filesystem boundaries explicit: the authored source
+directory scanned by the indexer and the application root used to normalize
+relative runtime metadata. Consumers provide both when they differ.
+
 ## Acceptance
 
 - The same source coordinate, address version, and salt produce the same address
