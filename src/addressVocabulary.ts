@@ -32,4 +32,3 @@ export const SOURCE_ADDRESS_WORDS = [
 	'pipe', 'ring', 'rope', 'sail', 'shield', 'shoe', 'shovel', 'stamp',
 	'torch', 'train', 'trumpet', 'wheel', 'wing', 'wire', 'bowl', 'cube',
 ] as const;
-
