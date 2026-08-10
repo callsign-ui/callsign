@@ -1,46 +1,46 @@
 import type {
-	UiReferenceAcknowledgement,
-	UiReferenceBridgeDescriptor,
-	UiReferenceSessionSnapshot,
-	UiReferenceTransport,
+	CallsignAcknowledgement,
+	CallsignBridgeDescriptor,
+	CallsignSessionSnapshot,
+	CallsignTransport,
 } from './contracts.js';
 
-export interface UiReferenceHttpTransportOptions {
-	readonly bridge: UiReferenceBridgeDescriptor;
+export interface CallsignHttpTransportOptions {
+	readonly bridge: CallsignBridgeDescriptor;
 	readonly sessionEndpoint: string;
-	readonly acknowledgementSource: UiReferenceAcknowledgementSource;
+	readonly acknowledgementSource: CallsignAcknowledgementSource;
 	readonly fetch: typeof fetch;
 }
 
-export interface UiReferenceAcknowledgementSource {
+export interface CallsignAcknowledgementSource {
 	subscribe(
-		listener: (acknowledgement: UiReferenceAcknowledgement) => void,
+		listener: (acknowledgement: CallsignAcknowledgement) => void,
 	): () => void;
 }
 
-export class UiReferenceHttpTransport implements UiReferenceTransport {
-	constructor(private readonly options: UiReferenceHttpTransportOptions) {}
+export class CallsignHttpTransport implements CallsignTransport {
+	constructor(private readonly options: CallsignHttpTransportOptions) {}
 
-	describeBridge(): UiReferenceBridgeDescriptor {
+	describeBridge(): CallsignBridgeDescriptor {
 		return this.options.bridge;
 	}
 
-	async publish(snapshot: UiReferenceSessionSnapshot): Promise<void> {
+	async publish(snapshot: CallsignSessionSnapshot): Promise<void> {
 		const response = await this.options.fetch(this.options.sessionEndpoint, {
 			method: 'POST',
 			headers: {
 				'content-type': 'application/json',
-				'x-ui-ref-token': this.options.bridge.sessionToken,
+				'x-callsign-token': this.options.bridge.sessionToken,
 			},
 			body: JSON.stringify(snapshot),
 		});
 		if (!response.ok) {
-			throw new Error(`UI reference session publish failed: ${response.status}`);
+			throw new Error(`Callsign session publish failed: ${response.status}`);
 		}
 	}
 
 	subscribe(
-		listener: (acknowledgement: UiReferenceAcknowledgement) => void,
+		listener: (acknowledgement: CallsignAcknowledgement) => void,
 	): () => void {
 		return this.options.acknowledgementSource.subscribe(listener);
 	}

@@ -1,38 +1,38 @@
 import type {
-	UiReferenceLayer,
-	UiReferencePresentation,
-	UiReferencePresentationState,
+	CallsignLayer,
+	CallsignPresentation,
+	CallsignPresentationState,
 } from './contracts.js';
 
 const OVERLAY_STYLES = `
-.ui-reference-overlay {
-	--ui-ref-accent: #75e6ff;
-	--ui-ref-background: #0b0e12;
-	--ui-ref-border: #39414c;
-	--ui-ref-danger: #ff6b7a;
-	--ui-ref-success: #5ee6a8;
-	--ui-ref-text: #f4f7fb;
-	--ui-ref-muted: #9aa6b4;
-	--ui-ref-warning: #ffc96b;
-	--ui-ref-gap: 8px;
+.callsign-overlay {
+	--callsign-accent: #75e6ff;
+	--callsign-background: #0b0e12;
+	--callsign-border: #39414c;
+	--callsign-danger: #ff6b7a;
+	--callsign-success: #5ee6a8;
+	--callsign-text: #f4f7fb;
+	--callsign-muted: #9aa6b4;
+	--callsign-warning: #ffc96b;
+	--callsign-gap: 8px;
 	position: fixed;
 	inset: 0;
-	z-index: var(--ui-ref-z-index, 2147483000);
+	z-index: var(--callsign-z-index, 2147483000);
 	pointer-events: none;
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
-.ui-reference-outline {
+.callsign-outline {
 	position: fixed;
 	top: 0;
 	left: 0;
-	border: 1px solid var(--ui-ref-accent);
+	border: 1px solid var(--callsign-accent);
 	background: transparent;
 	transform-origin: top left;
 }
-.ui-reference-outline.is-pinned { border-width: 2px; }
-.ui-reference-outline.is-source-missing { border-color: var(--ui-ref-warning); }
-.ui-reference-outline.is-acknowledged { border-color: var(--ui-ref-success); }
-.ui-reference-label {
+.callsign-outline.is-pinned { border-width: 2px; }
+.callsign-outline.is-source-missing { border-color: var(--callsign-warning); }
+.callsign-outline.is-acknowledged { border-color: var(--callsign-success); }
+.callsign-label {
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -41,41 +41,41 @@ const OVERLAY_STYLES = `
 	gap: 4px;
 	max-width: calc(100vw - 16px);
 	padding: 5px 8px;
-	border: 1px solid var(--ui-ref-accent);
+	border: 1px solid var(--callsign-accent);
 	border-radius: 3px;
-	background: var(--ui-ref-background);
-	color: var(--ui-ref-text);
+	background: var(--callsign-background);
+	color: var(--callsign-text);
 	white-space: nowrap;
 	transform-origin: top left;
 }
-.ui-reference-label.is-source-missing { border-color: var(--ui-ref-warning); }
-.ui-reference-label.is-acknowledged { border-color: var(--ui-ref-success); }
-.ui-reference-handle {
+.callsign-label.is-source-missing { border-color: var(--callsign-warning); }
+.callsign-label.is-acknowledged { border-color: var(--callsign-success); }
+.callsign-handle {
 	font-size: 13px;
 	font-weight: 600;
 	letter-spacing: 0.04em;
 	line-height: 1;
 }
-.ui-reference-metadata {
+.callsign-metadata {
 	max-width: 34rem;
 	overflow: hidden;
-	color: var(--ui-ref-muted);
+	color: var(--callsign-muted);
 	font-size: 10px;
 	letter-spacing: 0.06em;
 	line-height: 1;
 	text-overflow: ellipsis;
 	text-transform: uppercase;
 }
-.ui-reference-status {
+.callsign-status {
 	position: fixed;
 	bottom: 8px;
 	left: 50%;
 	max-width: calc(100vw - 16px);
 	padding: 5px 8px;
-	border: 1px solid var(--ui-ref-border);
+	border: 1px solid var(--callsign-border);
 	border-radius: 3px;
-	background: var(--ui-ref-background);
-	color: var(--ui-ref-muted);
+	background: var(--callsign-background);
+	color: var(--callsign-muted);
 	font-size: 10px;
 	letter-spacing: 0.06em;
 	line-height: 1.2;
@@ -83,17 +83,17 @@ const OVERLAY_STYLES = `
 	text-transform: uppercase;
 	transform: translateX(-50%);
 }
-.ui-reference-overlay.has-bridge-error .ui-reference-status {
-	border-color: var(--ui-ref-danger);
-	color: var(--ui-ref-danger);
+.callsign-overlay.has-bridge-error .callsign-status {
+	border-color: var(--callsign-danger);
+	color: var(--callsign-danger);
 }
 @media (max-width: 40rem) {
-	.ui-reference-status-shortcuts { display: none; }
-	.ui-reference-metadata { max-width: calc(100vw - 32px); }
+	.callsign-status-shortcuts { display: none; }
+	.callsign-metadata { max-width: calc(100vw - 32px); }
 }
 `;
 
-export class UiReferenceOverlayPresentation implements UiReferencePresentation {
+export class CallsignOverlayPresentation implements CallsignPresentation {
 	private root: HTMLDivElement | null = null;
 	private style: HTMLStyleElement | null = null;
 	private outline: HTMLDivElement | null = null;
@@ -112,29 +112,29 @@ export class UiReferenceOverlayPresentation implements UiReferencePresentation {
 	mount(): void {
 		if (this.root) return;
 		const style = this.document.createElement('style');
-		style.dataset['uiReferenceStyles'] = 'true';
+		style.dataset['callsignStyles'] = 'true';
 		style.textContent = OVERLAY_STYLES;
 		const root = this.document.createElement('div');
-		root.className = 'ui-reference-overlay';
-		root.dataset['uiReferenceOverlay'] = 'true';
+		root.className = 'callsign-overlay';
+		root.dataset['callsignOverlay'] = 'true';
 		root.setAttribute('aria-hidden', 'true');
 
 		const outline = this.document.createElement('div');
-		outline.className = 'ui-reference-outline';
+		outline.className = 'callsign-outline';
 		const label = this.document.createElement('div');
-		label.className = 'ui-reference-label';
+		label.className = 'callsign-label';
 		const address = this.document.createElement('span');
-		address.className = 'ui-reference-handle';
+		address.className = 'callsign-handle';
 		const metadata = this.document.createElement('span');
-		metadata.className = 'ui-reference-metadata';
+		metadata.className = 'callsign-metadata';
 		label.append(address, metadata);
 
 		const status = this.document.createElement('div');
-		status.className = 'ui-reference-status';
+		status.className = 'callsign-status';
 		const statusMessage = this.document.createElement('span');
-		statusMessage.className = 'ui-reference-status-message';
+		statusMessage.className = 'callsign-status-message';
 		const statusShortcuts = this.document.createElement('span');
-		statusShortcuts.className = 'ui-reference-status-shortcuts';
+		statusShortcuts.className = 'callsign-status-shortcuts';
 		statusShortcuts.textContent = ' · [ ] parent · , . behind · P select · Esc';
 		status.append(statusMessage, statusShortcuts);
 		root.append(outline, label, status);
@@ -152,7 +152,7 @@ export class UiReferenceOverlayPresentation implements UiReferencePresentation {
 		this.statusShortcuts = statusShortcuts;
 	}
 
-	render(state: UiReferencePresentationState): void {
+	render(state: CallsignPresentationState): void {
 		const root = this.root;
 		const outline = this.outline;
 		const label = this.label;
@@ -202,7 +202,7 @@ export class UiReferenceOverlayPresentation implements UiReferencePresentation {
 		this.statusShortcuts = null;
 	}
 
-	private metadataText(state: UiReferencePresentationState): string {
+	private metadataText(state: CallsignPresentationState): string {
 		const target = state.target;
 		if (!target) return '';
 		const role = target.role ? ` · ${target.role}` : '';
@@ -217,7 +217,7 @@ export class UiReferenceOverlayPresentation implements UiReferencePresentation {
 		return `${target.tagName}${role} · ${structure}${paint} · ${source} · ${selection}`;
 	}
 
-	private layerName(layer: UiReferenceLayer): string {
+	private layerName(layer: CallsignLayer): string {
 		switch (layer) {
 			case 'semantic': return 'control';
 			case 'source-boundary': return 'source parent';
@@ -226,13 +226,13 @@ export class UiReferenceOverlayPresentation implements UiReferencePresentation {
 		}
 	}
 
-	private positionLabel(state: UiReferencePresentationState): void {
+	private positionLabel(state: CallsignPresentationState): void {
 		const root = this.root;
 		const label = this.label;
 		const target = state.target;
 		if (!root || !label || !target) return;
 		const styles = this.window.getComputedStyle(root);
-		const parsedGap = Number.parseFloat(styles.getPropertyValue('--ui-ref-gap'));
+		const parsedGap = Number.parseFloat(styles.getPropertyValue('--callsign-gap'));
 		const gap = Number.isFinite(parsedGap) ? parsedGap : 8;
 		const labelRect = label.getBoundingClientRect();
 		const viewportWidth = this.window.visualViewport?.width ?? this.window.innerWidth;

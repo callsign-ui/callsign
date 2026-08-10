@@ -1,9 +1,9 @@
 import type {
 	SourceAnchor,
 	SourceProvenanceAdapter,
-	UiReferenceBoundary,
-	UiReferenceLayer,
-	UiReferenceRect,
+	CallsignBoundary,
+	CallsignLayer,
+	CallsignRect,
 } from './contracts.js';
 
 const SEMANTIC_TAGS = new Set([
@@ -15,18 +15,18 @@ const SEMANTIC_TAGS = new Set([
 	'textarea',
 ]);
 
-export interface UiReferencePoint {
+export interface CallsignPoint {
 	readonly x: number;
 	readonly y: number;
 }
 
-export interface UiReferenceDomSelection {
+export interface CallsignDomSelection {
 	readonly element: Element;
 	readonly paintStack: readonly Element[];
 	readonly paintIndex: number;
 	readonly structureStack: readonly Element[];
 	readonly structureIndex: number;
-	readonly layer: UiReferenceLayer;
+	readonly layer: CallsignLayer;
 	readonly source: SourceAnchor | null;
 }
 
@@ -71,7 +71,7 @@ function layerFor(
 	stack: readonly Element[],
 	index: number,
 	adapter: SourceProvenanceAdapter,
-): UiReferenceLayer {
+): CallsignLayer {
 	const element = stack[index];
 	if (!element) return 'raw';
 	if (index === 0 && !isSemantic(element)) return 'raw';
@@ -94,12 +94,12 @@ function layerFor(
 
 export function selectDomTarget(
 	document: Document,
-	point: UiReferencePoint,
+	point: CallsignPoint,
 	paintIndex: number,
 	structureIndex: number | null,
 	adapter: SourceProvenanceAdapter,
 	ignore: (element: Element) => boolean,
-): UiReferenceDomSelection | null {
+): CallsignDomSelection | null {
 	const paintStack = document
 		.elementsFromPoint(point.x, point.y)
 		.filter((element) => !ignore(element));
@@ -133,7 +133,7 @@ export function selectDomTarget(
 	};
 }
 
-export function rectFor(element: Element): UiReferenceRect {
+export function rectFor(element: Element): CallsignRect {
 	const rect = element.getBoundingClientRect();
 	return {
 		x: Math.round(rect.x * 100) / 100,
@@ -143,7 +143,7 @@ export function rectFor(element: Element): UiReferenceRect {
 	};
 }
 
-export function boundaryFor(element: Element): UiReferenceBoundary {
+export function boundaryFor(element: Element): CallsignBoundary {
 	const root = element.getRootNode();
 	return root instanceof ShadowRoot ? 'open-shadow' : 'document';
 }

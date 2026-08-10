@@ -4,21 +4,21 @@ import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 
-const cliFile = resolve('bin/ui-ref.mjs');
+const cliFile = resolve('bin/callsign.mjs');
 
-describe('ui-ref CLI source resolution', () => {
+describe('callsign CLI source resolution', () => {
 	it('reports ambiguous and absent references and resolves without a browser', async () => {
-		const project = await mkdtemp(join(tmpdir(), 'ui-ref-cli-'));
-		const runtimeDirectory = join(project, '.ui-ref', 'runtime');
+		const project = await mkdtemp(join(tmpdir(), 'callsign-cli-'));
+		const runtimeDirectory = join(project, '.callsign', 'runtime');
 		try {
 			await mkdir(runtimeDirectory, { recursive: true });
-			await writeFile(join(project, '.ui-ref', 'config.json'), JSON.stringify({
+			await writeFile(join(project, '.callsign', 'config.json'), JSON.stringify({
 				schemaVersion: 1,
 				projectId: 'fixture',
-				sourceIndexFile: '.ui-ref/source-index.json',
-				runtimeFile: '.ui-ref/runtime/active.json',
+				sourceIndexFile: '.callsign/source-index.json',
+				runtimeFile: '.callsign/runtime/active.json',
 			}));
-			await writeFile(join(project, '.ui-ref', 'source-index.json'), JSON.stringify({
+			await writeFile(join(project, '.callsign', 'source-index.json'), JSON.stringify({
 				schemaVersion: 1,
 				addressVersion: 'voice-v1',
 				sourceByAddress: {

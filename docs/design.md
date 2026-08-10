@@ -1,14 +1,17 @@
-# Design contract
+# Callsign design contract
 
 ## Goal
 
 Let a reviewer identify an exact authored interface element in ordinary speech,
 then let a developer or coding agent resolve that phrase directly to source.
 
+Callsign gives every inspectable authored element a stable, speakable name. The
+name is the product primitive; source resolution is the capability it unlocks.
+
 ## Architecture
 
 ```text
-Svelte source index -> verified three-word table -> Vite development module
+Svelte source index -> verified callsign table -> Vite development module
                                                     |
 rendered DOM <- Svelte development provenance <- inspector overlay
                                                     |
@@ -34,6 +37,36 @@ relative runtime metadata. Consumers provide both when they differ.
   table, or development endpoint.
 - The default shortcut uses the platform primary modifier plus Shift and I.
 - Source, tests, docs, and defaults contain no consumer-specific assumptions.
+
+## Public identity
+
+- Product name: Callsign.
+- Package: `@ehsuun/callsign`.
+- CLI and generated project directory: `callsign` and `.callsign/`.
+- License: Apache-2.0.
+- Current support is stated narrowly as Svelte 5 with Vite 6 or 7.
+- The project never implies that it records voice, sends prompts, or requires a
+  particular coding agent.
+
+## Launch-page UI contract
+
+- Surface role: explain and demonstrate the complete point, say, resolve loop
+  on one public page. It does not become a documentation portal or dashboard.
+- Density: editorial developer-tool landing page with one dominant interactive
+  demonstration and compact supporting proof.
+- Primary action: start the demonstration. Secondary actions: read installation
+  instructions and open the repository.
+- Action outcomes: demo activation exposes callsigns on hover; selecting a
+  target pins its callsign and updates the source-resolution result.
+- States: inactive, inspecting, hovered, selected, resolved, keyboard focus,
+  and reduced-motion.
+- Responsive behavior: two-column hero at wide desktop; a single-column flow
+  below tablet width; the demo remains fully usable at 320 CSS pixels.
+- Composition: restrained warm-black canvas, off-white type, one signal-yellow
+  accent, precise rules, and an authored vector mark. The demonstration—not
+  decoration—is the visual focal point.
+- Non-goals: gradients, stock illustration, faux 3D, radio-wave imagery,
+  framework-logo walls, long feature grids, testimonials, pricing, or signup.
 
 ## Stop rules
 

@@ -1,0 +1,30 @@
+import { access, readFile } from 'node:fs/promises';
+
+const requiredFiles = [
+	'site/index.html',
+	'site/styles.css',
+	'site/app.js',
+	'site/callsign-mark.svg',
+];
+
+await Promise.all(requiredFiles.map((file) => access(file)));
+
+const [html, css, script, logo] = await Promise.all(
+	requiredFiles.map((file) => readFile(file, 'utf8')),
+);
+
+const requirements = [
+	[html.includes('Everything in your interface gets a name.'), 'hero promise'],
+	[html.includes('data-demo-target'), 'interactive targets'],
+	[html.toLowerCase().includes('apache 2.0'), 'license disclosure'],
+	[css.includes('@media (max-width: 720px)'), 'mobile layout'],
+	[css.includes('prefers-reduced-motion'), 'reduced-motion behavior'],
+	[script.includes("querySelectorAll('[data-demo-target]')"), 'demo behavior'],
+	[logo.includes('<svg'), 'vector logo'],
+];
+
+for (const [present, name] of requirements) {
+	if (!present) throw new Error(`Public site is missing ${name}.`);
+}
+
+console.log('Callsign public site contract passed.');

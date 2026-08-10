@@ -1,10 +1,12 @@
-export type UiReferenceLayer =
+import type { CallsignActivationShortcut } from './shortcut.js';
+
+export type CallsignLayer =
 	| 'raw'
 	| 'semantic'
 	| 'source-boundary'
 	| 'structural';
 
-export type UiReferenceBoundary =
+export type CallsignBoundary =
 	| 'document'
 	| 'open-shadow'
 	| 'closed-shadow-host'
@@ -24,27 +26,27 @@ export interface SourceProvenanceAdapter {
 	read(element: Element): SourceAnchor | null;
 }
 
-export interface UiReferenceRect {
+export interface CallsignRect {
 	readonly x: number;
 	readonly y: number;
 	readonly width: number;
 	readonly height: number;
 }
 
-export interface UiReferenceSourceReceipt extends SourceAnchor {
+export interface CallsignSourceReceipt extends SourceAnchor {
 	readonly adapter: string;
 	readonly contentHash: string | null;
 	readonly sourceKey: string;
 	readonly address: string | null;
 }
 
-export interface UiReferenceRuntimeReceipt {
+export interface CallsignRuntimeReceipt {
 	readonly origin: string;
 	readonly route: string;
 	readonly tagName: string;
 	readonly role: string | null;
-	readonly rect: UiReferenceRect;
-	readonly layer: UiReferenceLayer;
+	readonly rect: CallsignRect;
+	readonly layer: CallsignLayer;
 	readonly structuralDepth: number;
 	readonly structuralCount: number;
 	readonly paintDepth: number;
@@ -52,24 +54,24 @@ export interface UiReferenceRuntimeReceipt {
 	readonly pinned: boolean;
 }
 
-export interface UiReferenceReceipt {
+export interface CallsignReceipt {
 	readonly schemaVersion: 2;
 	readonly projectId: string;
 	readonly reviewSessionId: string;
 	readonly targetId: string;
 	readonly capturedAtMonotonicMs: number;
-	readonly source: UiReferenceSourceReceipt | null;
-	readonly runtime: UiReferenceRuntimeReceipt;
-	readonly boundary: UiReferenceBoundary;
+	readonly source: CallsignSourceReceipt | null;
+	readonly runtime: CallsignRuntimeReceipt;
+	readonly boundary: CallsignBoundary;
 }
 
-export interface UiReferenceBridgeDescriptor {
+export interface CallsignBridgeDescriptor {
 	readonly origin: string;
 	readonly acknowledgeEndpoint: string;
 	readonly sessionToken: string;
 }
 
-export interface UiReferenceSessionSnapshot {
+export interface CallsignSessionSnapshot {
 	readonly schemaVersion: 2;
 	readonly projectId: string;
 	readonly reviewSessionId: string;
@@ -79,28 +81,28 @@ export interface UiReferenceSessionSnapshot {
 	readonly route: string;
 	readonly activeTargetId: string | null;
 	readonly recentTargetIds: readonly string[];
-	readonly targets: readonly UiReferenceReceipt[];
-	readonly bridge: UiReferenceBridgeDescriptor;
+	readonly targets: readonly CallsignReceipt[];
+	readonly bridge: CallsignBridgeDescriptor;
 }
 
-export interface UiReferenceAcknowledgement {
+export interface CallsignAcknowledgement {
 	readonly targetId: string;
 }
 
-export interface UiReferenceTransport {
-	describeBridge(): UiReferenceBridgeDescriptor;
-	publish(snapshot: UiReferenceSessionSnapshot): Promise<void>;
+export interface CallsignTransport {
+	describeBridge(): CallsignBridgeDescriptor;
+	publish(snapshot: CallsignSessionSnapshot): Promise<void>;
 	subscribe(
-		listener: (acknowledgement: UiReferenceAcknowledgement) => void,
+		listener: (acknowledgement: CallsignAcknowledgement) => void,
 	): () => void;
 }
 
-export interface UiReferenceTargetPresentation {
-	readonly rect: UiReferenceRect;
+export interface CallsignTargetPresentation {
+	readonly rect: CallsignRect;
 	readonly address: string | null;
 	readonly tagName: string;
 	readonly role: string | null;
-	readonly layer: UiReferenceLayer;
+	readonly layer: CallsignLayer;
 	readonly structuralDepth: number;
 	readonly structuralCount: number;
 	readonly paintDepth: number;
@@ -111,28 +113,29 @@ export interface UiReferenceTargetPresentation {
 	readonly acknowledged: boolean;
 }
 
-export interface UiReferencePresentationState {
-	readonly target: UiReferenceTargetPresentation | null;
+export interface CallsignPresentationState {
+	readonly target: CallsignTargetPresentation | null;
 	readonly message: string;
 	readonly bridgeError: boolean;
 }
 
-export interface UiReferencePresentation {
+export interface CallsignPresentation {
 	mount(): void;
-	render(state: UiReferencePresentationState): void;
+	render(state: CallsignPresentationState): void;
 	contains(element: Element): boolean;
 	unmount(): void;
 }
 
-export interface UiReferenceInspectorOptions {
+export interface CallsignInspectorOptions {
 	readonly projectId: string;
 	readonly buildRevision: string;
 	readonly document: Document;
 	readonly window: Window;
 	readonly sourceAdapter: SourceProvenanceAdapter;
 	readonly addressBySourceKey: Readonly<Record<string, string>>;
-	readonly presentation: UiReferencePresentation;
-	readonly transport: UiReferenceTransport;
+	readonly presentation: CallsignPresentation;
+	readonly transport: CallsignTransport;
+	readonly activationShortcut?: CallsignActivationShortcut;
 	readonly dwellMs?: number;
 	readonly now?: () => number;
 	readonly createId?: () => string;

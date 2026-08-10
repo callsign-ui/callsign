@@ -9,7 +9,7 @@ import {
 
 describe('Svelte source address index', () => {
 	it('enumerates authored DOM elements before runtime with exact compiler coordinates', async () => {
-		const projectRoot = await mkdtemp(join(tmpdir(), 'ui-ref-svelte-index-'));
+		const projectRoot = await mkdtemp(join(tmpdir(), 'callsign-svelte-index-'));
 		const sourceRoot = join(projectRoot, 'apps', 'studio', 'src');
 		try {
 			await mkdir(sourceRoot, { recursive: true });
@@ -43,7 +43,7 @@ describe('Svelte source address index', () => {
 	});
 
 	it('re-indexes one changed Svelte file without changing unrelated addresses', async () => {
-		const projectRoot = await mkdtemp(join(tmpdir(), 'ui-ref-svelte-update-'));
+		const projectRoot = await mkdtemp(join(tmpdir(), 'callsign-svelte-update-'));
 		const sourceRoot = join(projectRoot, 'src');
 		const firstFile = join(sourceRoot, 'First.svelte');
 		const secondFile = join(sourceRoot, 'Second.svelte');

@@ -5,14 +5,14 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin, ViteDevServer } from 'vite';
 import type { UiSourceAddressIndex } from './sourceAddresses.js';
 
-const VIRTUAL_MODULE_ID = 'virtual:ui-ref-config';
-const RESOLVED_VIRTUAL_MODULE_ID = '\0virtual:ui-ref-config';
-const SESSION_ENDPOINT = '/__ui-ref/session';
-const ACKNOWLEDGE_ENDPOINT = '/__ui-ref/acknowledge';
+const VIRTUAL_MODULE_ID = 'virtual:callsign-config';
+const RESOLVED_VIRTUAL_MODULE_ID = '\0virtual:callsign-config';
+const SESSION_ENDPOINT = '/__callsign/session';
+const ACKNOWLEDGE_ENDPOINT = '/__callsign/acknowledge';
 const MAX_SESSION_BYTES = 256 * 1024;
 const MAX_TARGET_ID_BYTES = 2 * 1024;
 
-export interface UiReferenceVitePluginOptions {
+export interface CallsignVitePluginOptions {
 	readonly projectId: string;
 	readonly projectRoot: string;
 	readonly sourceRoot?: string;
@@ -53,7 +53,7 @@ async function writeAtomic(file: string, body: string): Promise<void> {
 }
 
 function hasValidToken(request: IncomingMessage, token: string): boolean {
-	return request.headers['x-ui-ref-token'] === token;
+	return request.headers['x-callsign-token'] === token;
 }
 
 function configureMiddleware(
@@ -98,7 +98,7 @@ function configureMiddleware(
 			}
 			server.ws.send({
 				type: 'custom',
-				event: 'ui-ref:acknowledge',
+				event: 'callsign:acknowledge',
 				data: { targetId },
 			});
 			send(response, 204, '');
@@ -111,8 +111,8 @@ function configureMiddleware(
 	});
 }
 
-export function uiReferenceVitePlugin(
-	options: UiReferenceVitePluginOptions,
+export function callsignVitePlugin(
+	options: CallsignVitePluginOptions,
 ): Plugin {
 	const token = randomUUID();
 	const buildRevision = randomUUID();
@@ -120,11 +120,11 @@ export function uiReferenceVitePlugin(
 	let development = false;
 	const runtimeFile = resolve(
 		options.projectRoot,
-		options.runtimeFile ?? '.ui-ref/runtime/active.json',
+		options.runtimeFile ?? '.callsign/runtime/active.json',
 	);
 	const sourceIndexFile = resolve(
 		options.projectRoot,
-		options.sourceIndexFile ?? '.ui-ref/source-index.json',
+		options.sourceIndexFile ?? '.callsign/source-index.json',
 	);
 	const clientConfig = (): string => JSON.stringify({
 		projectId: options.projectId,
@@ -149,11 +149,11 @@ export function uiReferenceVitePlugin(
 	};
 
 	return {
-		name: 'ui-reference-development-bridge',
+		name: 'callsign-development-bridge',
 		config() {
 			return {
 				optimizeDeps: {
-					exclude: ['@ehsuun/ui-ref/svelte'],
+					exclude: ['@ehsuun/callsign/svelte'],
 				},
 			};
 		},
@@ -174,7 +174,7 @@ export function uiReferenceVitePlugin(
 			await rebuildSourceIndex(context.file);
 			context.server.ws.send({
 				type: 'custom',
-				event: 'ui-ref:source-index',
+				event: 'callsign:source-index',
 				data: { addressBySourceKey: sourceIndex?.addressBySourceKey ?? {} },
 			});
 		},
