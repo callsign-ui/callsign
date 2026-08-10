@@ -1,0 +1,58 @@
+{
+	"name": "@ehsuun/ui-ref",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Voice-friendly source references for Svelte development",
+	"type": "module",
+	"files": [
+		"bin",
+		"dist",
+		"README.md"
+	],
+	"bin": {
+		"ui-ref": "./bin/ui-ref.mjs"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./svelte": {
+			"types": "./dist/svelteBootstrap.d.ts",
+			"import": "./dist/svelteBootstrap.js"
+		},
+		"./vite": {
+			"types": "./dist/svelteVite.d.ts",
+			"import": "./dist/svelteVite.js"
+		},
+		"./dom-selection": {
+			"types": "./dist/domSelection.d.ts",
+			"import": "./dist/domSelection.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"prepare": "npm run build",
+		"test": "npm run build && vitest run",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"verify": "npm run typecheck && npm test"
+	},
+	"peerDependencies": {
+		"svelte": "^5.0.0",
+		"vite": "^6.0.0 || ^7.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.0",
+		"svelte": "^5.41.0",
+		"typescript": "^5.9.3",
+		"vite": "^7.1.10",
+		"vitest": "^4.0.10"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ehsuun/ui-ref.git"
+	}
+}

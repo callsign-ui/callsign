@@ -1,0 +1,17 @@
+# Agent instructions
+
+This repository is a standalone development tool. Keep source, tests,
+documentation, examples, defaults, and identifiers independent of every
+consumer application.
+
+- The framework-neutral DOM inspector, address compiler, transport, and CLI are
+  the core.
+- Svelte 5 and Vite are the only supported integration in the current release.
+- Add another framework only through explicit source-index and runtime-provenance
+  adapters; do not infer source from DOM selectors or private runtime guessing.
+- Development instrumentation must never enter a consumer production bundle.
+- Address collisions fail closed. Never silently rename addresses at runtime.
+- Keep the installation surface small: one Vite plugin, one development-only
+  browser bootstrap, and one CLI.
+- Do not add consumer names, consumer-specific styling, routes, domain concepts,
+  or screenshots to this repository.
