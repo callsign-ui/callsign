@@ -63,7 +63,7 @@ Svelte 5 with Vite.
 Until the first registry release, install the public Git repository directly:
 
 ```sh
-npm install --save-dev github:ehsuun/callsign
+npm install --save-dev git+https://github.com/ehsuun/callsign.git
 ```
 
 Create `.callsign/config.json`:
