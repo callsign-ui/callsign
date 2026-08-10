@@ -19,25 +19,27 @@ function event(
 }
 
 describe('Callsign activation shortcut', () => {
-	it('uses Command-Shift-I on Apple platforms', () => {
+	it('uses Shift-I without a browser-reserved primary modifier', () => {
+		expect(matchesCallsignShortcut(
+			event({ shiftKey: true }),
+			'MacIntel',
+			defaultCallsignShortcut,
+		)).toBe(true);
 		expect(matchesCallsignShortcut(
 			event({ metaKey: true, shiftKey: true }),
 			'MacIntel',
 			defaultCallsignShortcut,
-		)).toBe(true);
-		expect(matchesCallsignShortcut(
-			event({ ctrlKey: true, shiftKey: true }),
-			'MacIntel',
-			defaultCallsignShortcut,
 		)).toBe(false);
-	});
-
-	it('uses Control-Shift-I on non-Apple platforms', () => {
+		expect(matchesCallsignShortcut(
+			event({ shiftKey: true }),
+			'Win32',
+			defaultCallsignShortcut,
+		)).toBe(true);
 		expect(matchesCallsignShortcut(
 			event({ ctrlKey: true, shiftKey: true }),
 			'Win32',
 			defaultCallsignShortcut,
-		)).toBe(true);
+		)).toBe(false);
 	});
 
 	it('supports a consumer-defined key and modifier set', () => {

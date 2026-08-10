@@ -15,7 +15,7 @@ export interface CallsignShortcutEvent {
 
 export const defaultCallsignShortcut: CallsignActivationShortcut = {
 	key: 'i',
-	primaryModifier: true,
+	primaryModifier: false,
 	shiftKey: true,
 	altKey: false,
 };

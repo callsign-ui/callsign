@@ -15,7 +15,7 @@ const [html, css, script, logo] = await Promise.all(
 
 const requirements = [
 	[html.includes('Everything in your interface gets a name.'), 'hero promise'],
-	[html.includes('data-demo-target'), 'interactive targets'],
+	[(html.match(/data-demo-target/g) ?? []).length >= 20, 'representative interactive target depth'],
 	[html.toLowerCase().includes('apache 2.0'), 'license disclosure'],
 	[css.includes('@media (max-width: 720px)'), 'mobile layout'],
 	[css.includes('prefers-reduced-motion'), 'reduced-motion behavior'],

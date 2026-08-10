@@ -30,7 +30,7 @@ bundles.
 
 ## Why
 
-“The title next to the waveform” is understandable to a person looking at the
+“The title above the results grid” is understandable to a person looking at the
 same screen. It is not a reliable source reference. Screenshots help, but they
 still leave the developer searching through rendered DOM, components, and
 routes.
@@ -140,7 +140,8 @@ not.
 
 ## Use
 
-Press `Command-Shift-I` on Apple platforms or `Control-Shift-I` elsewhere.
+Press `Shift-I`. Callsign ignores the shortcut while a form field or editable
+surface has focus, so typing remains uninterrupted.
 
 | Input | Result |
 | --- | --- |
