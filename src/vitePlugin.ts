@@ -150,6 +150,13 @@ export function uiReferenceVitePlugin(
 
 	return {
 		name: 'ui-reference-development-bridge',
+		config() {
+			return {
+				optimizeDeps: {
+					exclude: ['@ehsuun/ui-ref/svelte'],
+				},
+			};
+		},
 		async configResolved(config) {
 			development = config.command === 'serve';
 			if (development) await rebuildSourceIndex();
