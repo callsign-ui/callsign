@@ -8,9 +8,9 @@
   --quiet: #8d8980;
   --line: #ddd7ce;
   --line-strong: #bdb6ab;
-  --signal: #f04438;
+  --signal: #ff3b2f;
   --signal-ink: #fffaf6;
-  --danger: #c92f26;
+  --danger: #d8251b;
   --shell: 1440px;
   --gutter: clamp(20px, 4vw, 64px);
   font-family: "Helvetica Neue", "Nimbus Sans L", Arial, sans-serif;
@@ -209,7 +209,7 @@ h1 {
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: var(--panel-raised);
-  box-shadow: 14px 14px 0 #f3c5bf;
+  box-shadow: 14px 14px 0 #ff9a91;
 }
 
 .sample-topline { display: flex; justify-content: space-between; align-items: start; gap: 24px; }
@@ -359,7 +359,7 @@ body.is-inspecting .inspect-outline { display: block; }
 .text-link { text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 5px; font: 600 11px/1.2 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .04em; }
 .text-link:hover, .text-link:focus-visible { color: var(--signal); border-color: var(--signal); }
 
-.code-panel { min-width: 0; margin: 64px var(--gutter); border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; background: var(--panel-raised); box-shadow: 10px 10px 0 #f3c5bf; }
+.code-panel { min-width: 0; margin: 64px var(--gutter); border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; background: var(--panel-raised); box-shadow: 10px 10px 0 #ff9a91; }
 .code-panel-header { min-height: 42px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); color: var(--quiet); font: 600 9px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .12em; }
 .code-panel button { border: 0; background: none; color: var(--muted); font: inherit; letter-spacing: inherit; cursor: pointer; }
 .code-panel button:hover { color: var(--signal); }
@@ -400,7 +400,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; }
   .hero-note { padding-top: 44px; }
   .demo-column { padding: 12px; }
   .demo-stage { min-height: 470px; padding: 28px 14px; }
-  .sample-app { padding: 16px; box-shadow: 8px 8px 0 #f3c5bf; }
+  .sample-app { padding: 16px; box-shadow: 8px 8px 0 #ff9a91; }
   .source-index { min-height: 100px; }
   .sample-controls { grid-template-columns: 1fr; }
   .section-heading { grid-template-columns: 1fr; padding-block: 64px 40px; }
