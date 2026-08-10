@@ -20,6 +20,8 @@ const requirements = [
 	[css.includes('@media (max-width: 720px)'), 'mobile layout'],
 	[css.includes('prefers-reduced-motion'), 'reduced-motion behavior'],
 	[script.includes("querySelectorAll('[data-demo-target]')"), 'demo behavior'],
+	[script.includes('const siteTargets = ['), 'page-wide source model'],
+	[script.includes("classList.toggle('is-inspecting'"), 'page-wide activation state'],
 	[logo.includes('<svg'), 'vector logo'],
 ];
 
