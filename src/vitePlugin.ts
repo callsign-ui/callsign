@@ -153,7 +153,7 @@ export function callsignVitePlugin(
 		config() {
 			return {
 				optimizeDeps: {
-					exclude: ['@ehsuun/callsign/svelte'],
+					exclude: ['@callsign-ui/callsign/svelte'],
 				},
 			};
 		},

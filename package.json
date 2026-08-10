@@ -1,5 +1,5 @@
 {
-	"name": "@ehsuun/callsign",
+	"name": "@callsign-ui/callsign",
 	"version": "0.1.0",
 	"description": "Stable, speakable source addresses for Svelte interfaces",
 	"license": "Apache-2.0",
@@ -67,8 +67,8 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ehsuun/callsign.git"
+		"url": "git+https://github.com/callsign-ui/callsign.git"
 	},
-	"homepage": "https://ehsuun.github.io/callsign/",
-	"bugs": "https://github.com/ehsuun/callsign/issues"
+	"homepage": "https://callsign-ui.github.io/callsign/",
+	"bugs": "https://github.com/callsign-ui/callsign/issues"
 }

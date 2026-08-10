@@ -41,7 +41,7 @@ relative runtime metadata. Consumers provide both when they differ.
 ## Public identity
 
 - Product name: Callsign.
-- Package: `@ehsuun/callsign`.
+- Package: `@callsign-ui/callsign`.
 - CLI and generated project directory: `callsign` and `.callsign/`.
 - License: Apache-2.0.
 - Current support is stated narrowly as Svelte 5 with Vite 6 or 7.

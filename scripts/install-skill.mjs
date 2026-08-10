@@ -34,7 +34,7 @@ export async function installCallsignSkill(start, options = {}) {
 	}
 
 	const packageData = JSON.parse(await readFile(packageFile, 'utf8'));
-	if (packageData.name === '@ehsuun/callsign') {
+	if (packageData.name === '@callsign-ui/callsign') {
 		return { status: 'skipped', reason: 'package-source', projectRoot };
 	}
 
