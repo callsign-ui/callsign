@@ -15,3 +15,9 @@ consumer application.
   browser bootstrap, and one CLI.
 - Do not add consumer names, consumer-specific styling, routes, domain concepts,
   or screenshots to this repository.
+- Keep the public site a single static, dependency-free page. Its interactive
+  example must demonstrate the real point, say, resolve model without claiming
+  to run source indexing on GitHub Pages.
+- The name, package, CLI, generated directory, browser protocol, and public API
+  all use Callsign terminology. Do not reintroduce the temporary extraction
+  name.

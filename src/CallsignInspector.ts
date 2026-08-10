@@ -1,23 +1,29 @@
 import type {
-	UiReferenceInspectorOptions,
-	UiReferencePresentationState,
-	UiReferenceSessionSnapshot,
+	CallsignInspectorOptions,
+	CallsignPresentationState,
+	CallsignSessionSnapshot,
 } from './contracts.js';
 import {
 	isEditableEventTarget,
 	rectFor,
 	routeFor,
 	selectDomTarget,
-	type UiReferenceDomSelection,
-	type UiReferencePoint,
+	type CallsignDomSelection,
+	type CallsignPoint,
 } from './domSelection.js';
-import { UiReferenceSession } from './UiReferenceSession.js';
+import { CallsignSession } from './CallsignSession.js';
+import {
+	defaultCallsignShortcut,
+	matchesCallsignShortcut,
+	type CallsignActivationShortcut,
+} from './shortcut.js';
 
-export class UiReferenceInspector {
-	private readonly session: UiReferenceSession;
+export class CallsignInspector {
+	private readonly session: CallsignSession;
 	private readonly createId: () => string;
 	private readonly now: () => number;
 	private readonly dwellMs: number;
+	private readonly activationShortcut: CallsignActivationShortcut;
 	private reviewSessionId = '';
 	private revision = 0;
 	private active = false;
@@ -26,20 +32,21 @@ export class UiReferenceInspector {
 	private acknowledged = false;
 	private bridgeError = false;
 	private currentRoute = '';
-	private currentSelection: UiReferenceDomSelection | null = null;
+	private currentSelection: CallsignDomSelection | null = null;
 	private currentTargetId: string | null = null;
-	private lastPoint: UiReferencePoint | null = null;
+	private lastPoint: CallsignPoint | null = null;
 	private frameId: number | null = null;
 	private dwellTimer: number | null = null;
 	private acknowledgementTimer: number | null = null;
 	private unsubscribeAcknowledgements: (() => void) | null = null;
 
-	constructor(private readonly options: UiReferenceInspectorOptions) {
-		this.session = new UiReferenceSession(options.addressBySourceKey);
+	constructor(private readonly options: CallsignInspectorOptions) {
+		this.session = new CallsignSession(options.addressBySourceKey);
 		this.createId =
 			options.createId ?? (() => options.window.crypto.randomUUID());
 		this.now = options.now ?? (() => options.window.performance.now());
 		this.dwellMs = options.dwellMs ?? 140;
+		this.activationShortcut = options.activationShortcut ?? defaultCallsignShortcut;
 	}
 
 	replaceSourceAddresses(
@@ -158,16 +165,11 @@ export class UiReferenceInspector {
 	};
 
 	private isActivationShortcut(event: KeyboardEvent): boolean {
-		const applePlatform = /Mac|iPhone|iPad|iPod/i.test(
+		return matchesCallsignShortcut(
+			event,
 			this.options.window.navigator.platform,
+			this.activationShortcut,
 		);
-		const primaryModifier = applePlatform ? event.metaKey : event.ctrlKey;
-		const otherModifier = applePlatform ? event.ctrlKey : event.metaKey;
-		return primaryModifier
-			&& !otherModifier
-			&& event.shiftKey
-			&& !event.altKey
-			&& event.key.toLowerCase() === 'i';
 	}
 
 	private handleInspectionKey(key: string): boolean {
@@ -228,7 +230,7 @@ export class UiReferenceInspector {
 		return true;
 	}
 
-	private applySelection(selection: UiReferenceDomSelection): void {
+	private applySelection(selection: CallsignDomSelection): void {
 		const targetId = this.session.targetIdFor(selection, this.reviewSessionId);
 		if (targetId === this.currentTargetId) {
 			this.currentSelection = selection;
@@ -288,7 +290,7 @@ export class UiReferenceInspector {
 	private render(message: string): void {
 		const selection = this.currentSelection;
 		const address = selection ? this.session.addressFor(selection) : null;
-		const state: UiReferencePresentationState = {
+		const state: CallsignPresentationState = {
 			target: selection
 				? {
 						rect: rectFor(selection.element),
@@ -313,7 +315,7 @@ export class UiReferenceInspector {
 	}
 
 	private publish(): void {
-		const snapshot: UiReferenceSessionSnapshot = {
+		const snapshot: CallsignSessionSnapshot = {
 			schemaVersion: 2,
 			projectId: this.options.projectId,
 			reviewSessionId: this.reviewSessionId,

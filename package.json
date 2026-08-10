@@ -1,8 +1,8 @@
 {
-	"name": "@ehsuun/ui-ref",
+	"name": "@ehsuun/callsign",
 	"version": "0.1.0",
-	"private": true,
-	"description": "Voice-friendly source references for Svelte development",
+	"description": "Stable, speakable source addresses for Svelte interfaces",
+	"license": "Apache-2.0",
 	"type": "module",
 	"files": [
 		"bin",
@@ -11,7 +11,7 @@
 		"README.md"
 	],
 	"bin": {
-		"ui-ref": "./bin/ui-ref.mjs"
+		"callsign": "./bin/callsign.mjs"
 	},
 	"exports": {
 		".": {
@@ -32,12 +32,22 @@
 		}
 	},
 	"scripts": {
+		"prebuild": "node scripts/clean-dist.mjs",
 		"build": "tsc -p tsconfig.build.json",
 		"prepare": "npm run build",
+		"site:verify": "node scripts/verify-site.mjs",
 		"test": "npm run build && vitest run",
 		"typecheck": "tsc -p tsconfig.json --noEmit",
-		"verify": "npm run typecheck && npm test"
+		"verify": "npm run typecheck && npm test && npm run site:verify"
 	},
+	"keywords": [
+		"svelte",
+		"vite",
+		"devtools",
+		"source-map",
+		"accessibility",
+		"voice"
+	],
 	"peerDependencies": {
 		"svelte": "^5.0.0",
 		"vite": "^6.0.0 || ^7.0.0"
@@ -54,6 +64,8 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ehsuun/ui-ref.git"
-	}
+		"url": "git+https://github.com/ehsuun/callsign.git"
+	},
+	"homepage": "https://ehsuun.github.io/callsign/",
+	"bugs": "https://github.com/ehsuun/callsign/issues"
 }

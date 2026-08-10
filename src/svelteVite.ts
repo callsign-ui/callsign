@@ -3,17 +3,17 @@ import {
 	createSvelteSourceAddressIndexBuilder,
 	type BuildSvelteSourceAddressIndexOptions,
 } from './svelteSourceIndex.js';
-import { uiReferenceVitePlugin } from './vitePlugin.js';
+import { callsignVitePlugin } from './vitePlugin.js';
 
-export interface UiReferenceOptions extends BuildSvelteSourceAddressIndexOptions {
+export interface CallsignOptions extends BuildSvelteSourceAddressIndexOptions {
 	readonly runtimeSourceRoot?: string;
 	readonly sourceIndexFile?: string;
 	readonly runtimeFile?: string;
 }
 
-export function uiReference(options: UiReferenceOptions): Plugin {
+export function callsign(options: CallsignOptions): Plugin {
 	const sourceIndex = createSvelteSourceAddressIndexBuilder(options);
-	return uiReferenceVitePlugin({
+	return callsignVitePlugin({
 		projectId: options.projectId,
 		projectRoot: options.projectRoot,
 		sourceRoot: options.runtimeSourceRoot ?? options.sourceRoot,

@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import type {
-	UiReferenceAcknowledgement,
-	UiReferenceSessionSnapshot,
+	CallsignAcknowledgement,
+	CallsignSessionSnapshot,
 } from '../src/contracts.js';
 import {
-	UiReferenceHttpTransport,
-	type UiReferenceAcknowledgementSource,
+	CallsignHttpTransport,
+	type CallsignAcknowledgementSource,
 } from '../src/httpTransport.js';
 
-const snapshot: UiReferenceSessionSnapshot = {
+const snapshot: CallsignSessionSnapshot = {
 	schemaVersion: 2,
 	projectId: 'fixture',
 	reviewSessionId: 'review-1',
@@ -21,12 +21,12 @@ const snapshot: UiReferenceSessionSnapshot = {
 	targets: [],
 	bridge: {
 		origin: 'http://127.0.0.1:5174',
-		acknowledgeEndpoint: '/__ui-ref/acknowledge',
+		acknowledgeEndpoint: '/__callsign/acknowledge',
 		sessionToken: 'session-token',
 	},
 };
 
-describe('UiReferenceHttpTransport', () => {
+describe('CallsignHttpTransport', () => {
 	it('publishes bounded session JSON with the development token', async () => {
 		let requestInput: string | URL | Request = '';
 		let requestInit: RequestInit | undefined;
@@ -35,39 +35,39 @@ describe('UiReferenceHttpTransport', () => {
 			requestInit = init;
 			return new Response(null, { status: 204 });
 		};
-		const source: UiReferenceAcknowledgementSource = {
+		const source: CallsignAcknowledgementSource = {
 			subscribe: () => () => undefined,
 		};
-		const transport = new UiReferenceHttpTransport({
+		const transport = new CallsignHttpTransport({
 			bridge: snapshot.bridge,
-			sessionEndpoint: '/__ui-ref/session',
+			sessionEndpoint: '/__callsign/session',
 			acknowledgementSource: source,
 			fetch: publishFetch,
 		});
 
 		await transport.publish(snapshot);
 
-		expect(requestInput).toBe('/__ui-ref/session');
+		expect(requestInput).toBe('/__callsign/session');
 		expect(requestInit?.method).toBe('POST');
 		expect(requestInit?.headers).toEqual({
 			'content-type': 'application/json',
-			'x-ui-ref-token': 'session-token',
+			'x-callsign-token': 'session-token',
 		});
 		expect(requestInit?.body).toBe(JSON.stringify(snapshot));
 	});
 
 	it('forwards acknowledgements and rejects a failed registry write', async () => {
-		const subscribers: Array<(value: UiReferenceAcknowledgement) => void> = [];
+		const subscribers: Array<(value: CallsignAcknowledgement) => void> = [];
 		const unsubscribe = vi.fn();
-		const source: UiReferenceAcknowledgementSource = {
+		const source: CallsignAcknowledgementSource = {
 			subscribe(listener) {
 				subscribers.push(listener);
 				return unsubscribe;
 			},
 		};
-		const transport = new UiReferenceHttpTransport({
+		const transport = new CallsignHttpTransport({
 			bridge: snapshot.bridge,
-			sessionEndpoint: '/__ui-ref/session',
+			sessionEndpoint: '/__callsign/session',
 			acknowledgementSource: source,
 			fetch: async () => new Response(null, { status: 403 }),
 		});
@@ -79,7 +79,7 @@ describe('UiReferenceHttpTransport', () => {
 		stop();
 		expect(unsubscribe).toHaveBeenCalledOnce();
 		await expect(transport.publish(snapshot)).rejects.toThrow(
-			'UI reference session publish failed: 403',
+			'Callsign session publish failed: 403',
 		);
 	});
 });

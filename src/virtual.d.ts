@@ -1,5 +1,5 @@
-declare module 'virtual:ui-ref-config' {
-	interface UiReferenceVirtualConfig {
+declare module 'virtual:callsign-config' {
+	interface CallsignVirtualConfig {
 		readonly projectId: string;
 		readonly projectRoot: string;
 		readonly sourceRoot: string;
@@ -10,6 +10,6 @@ declare module 'virtual:ui-ref-config' {
 		readonly addressBySourceKey: Readonly<Record<string, string>>;
 	}
 
-	const config: UiReferenceVirtualConfig;
+	const config: CallsignVirtualConfig;
 	export default config;
 }

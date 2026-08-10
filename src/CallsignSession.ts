@@ -1,23 +1,23 @@
 import type {
 	SourceProvenanceAdapter,
-	UiReferenceReceipt,
-	UiReferenceSourceReceipt,
+	CallsignReceipt,
+	CallsignSourceReceipt,
 } from './contracts.js';
 import {
 	boundaryFor,
 	rectFor,
-	type UiReferenceDomSelection,
+	type CallsignDomSelection,
 } from './domSelection.js';
 import { sourceKeyFor } from './sourceAddresses.js';
 
 const RECENT_TARGET_LIMIT = 24;
 
-export interface UiReferenceCommittedTarget {
+export interface CallsignCommittedTarget {
 	readonly element: Element;
-	readonly selection: UiReferenceDomSelection;
+	readonly selection: CallsignDomSelection;
 }
 
-export interface UiReferenceCommitContext {
+export interface CallsignCommitContext {
 	readonly projectId: string;
 	readonly reviewSessionId: string;
 	readonly origin: string;
@@ -27,9 +27,9 @@ export interface UiReferenceCommitContext {
 	readonly sourceAdapter: SourceProvenanceAdapter;
 }
 
-export class UiReferenceSession {
-	private readonly receipts = new Map<string, UiReferenceReceipt>();
-	private readonly targets = new Map<string, UiReferenceCommittedTarget>();
+export class CallsignSession {
+	private readonly receipts = new Map<string, CallsignReceipt>();
+	private readonly targets = new Map<string, CallsignCommittedTarget>();
 	private instanceIds = new WeakMap<Element, string>();
 	private instanceCounter = 0;
 	private recentIds: string[] = [];
@@ -45,13 +45,13 @@ export class UiReferenceSession {
 		this.clear();
 	}
 
-	addressFor(selection: UiReferenceDomSelection): string | null {
+	addressFor(selection: CallsignDomSelection): string | null {
 		if (!selection.source) return null;
 		return this.addressBySourceKey[sourceKeyFor(selection.source)] ?? null;
 	}
 
 	targetIdFor(
-		selection: UiReferenceDomSelection,
+		selection: CallsignDomSelection,
 		reviewSessionId: string,
 	): string {
 		let instanceId = this.instanceIds.get(selection.element);
@@ -68,11 +68,11 @@ export class UiReferenceSession {
 	}
 
 	commit(
-		selection: UiReferenceDomSelection,
+		selection: CallsignDomSelection,
 		targetId: string,
-		context: UiReferenceCommitContext,
-	): UiReferenceReceipt {
-		let source: UiReferenceSourceReceipt | null = null;
+		context: CallsignCommitContext,
+	): CallsignReceipt {
+		let source: CallsignSourceReceipt | null = null;
 		if (selection.source) {
 			const sourceKey = sourceKeyFor(selection.source);
 			source = {
@@ -83,7 +83,7 @@ export class UiReferenceSession {
 					address: this.addressBySourceKey[sourceKey] ?? null,
 			};
 		}
-		const receipt: UiReferenceReceipt = {
+		const receipt: CallsignReceipt = {
 			schemaVersion: 2,
 			projectId: context.projectId,
 			reviewSessionId: context.reviewSessionId,
@@ -121,15 +121,15 @@ export class UiReferenceSession {
 		return this.receipts.has(targetId);
 	}
 
-	receipt(targetId: string): UiReferenceReceipt | null {
+	receipt(targetId: string): CallsignReceipt | null {
 		return this.receipts.get(targetId) ?? null;
 	}
 
-	target(targetId: string): UiReferenceCommittedTarget | null {
+	target(targetId: string): CallsignCommittedTarget | null {
 		return this.targets.get(targetId) ?? null;
 	}
 
-	receiptValues(): readonly UiReferenceReceipt[] {
+	receiptValues(): readonly CallsignReceipt[] {
 		return Array.from(this.receipts.values());
 	}
 

@@ -9,7 +9,7 @@ import {
 	sourceKeyFor,
 } from '../dist/sourceAddresses.js';
 
-const CONFIG_PATH = join('.ui-ref', 'config.json');
+const CONFIG_PATH = join('.callsign', 'config.json');
 
 async function findProject(start) {
 	let current = resolve(start);
@@ -27,15 +27,15 @@ async function findProject(start) {
 		if (current === root) break;
 		current = dirname(current);
 	}
-	throw new Error('No .ui-ref/config.json found from the current directory.');
+	throw new Error('No .callsign/config.json found from the current directory.');
 }
 
 function validateSession(session) {
-	if (!session || typeof session !== 'object') throw new Error('Invalid UI reference session.');
-	if (session.schemaVersion !== 2) throw new Error('Unsupported UI reference session schema.');
-	if (!Array.isArray(session.targets)) throw new Error('UI reference targets are missing.');
+	if (!session || typeof session !== 'object') throw new Error('Invalid Callsign session.');
+	if (session.schemaVersion !== 2) throw new Error('Unsupported Callsign session schema.');
+	if (!Array.isArray(session.targets)) throw new Error('Callsign targets are missing.');
 	if (!session.bridge || typeof session.bridge !== 'object') {
-		throw new Error('UI reference bridge descriptor is missing.');
+		throw new Error('Callsign bridge descriptor is missing.');
 	}
 	return session;
 }
@@ -65,7 +65,7 @@ async function readRuntime(projectRoot, config) {
 async function readProjectState() {
 	const { projectRoot, config } = await findProject(process.cwd());
 	if (typeof config.sourceIndexFile !== 'string') {
-		throw new Error('UI reference sourceIndexFile configuration is missing.');
+		throw new Error('Callsign sourceIndexFile configuration is missing.');
 	}
 	const sourceIndexFile = resolve(projectRoot, config.sourceIndexFile);
 	const sourceIndex = validateSourceIndex(
@@ -111,7 +111,7 @@ async function acknowledge(session, targetId) {
 			headers: {
 				'content-type': 'text/plain; charset=utf-8',
 				'content-length': Buffer.byteLength(targetId),
-				'x-ui-ref-token': bridge.sessionToken,
+				'x-callsign-token': bridge.sessionToken,
 			},
 		}, (response) => {
 			response.resume();
@@ -162,7 +162,7 @@ async function main() {
 	}
 
 	if (command !== 'resolve' && command !== 'acknowledge') {
-		throw new Error(`Unknown ui-ref command: ${command}`);
+		throw new Error(`Unknown callsign command: ${command}`);
 	}
 	const phrase = handleArgument(args);
 	if (!phrase) throw new Error(`${command} requires a three-word handle.`);
@@ -197,7 +197,7 @@ async function main() {
 }
 
 main().catch((error) => {
-	const message = error instanceof Error ? error.message : 'UI reference command failed.';
+	const message = error instanceof Error ? error.message : 'Callsign command failed.';
 	print({ status: 'error', message });
 	process.exitCode = 1;
 });
