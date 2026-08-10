@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
   <title id="title">Callsign</title>
   <path d="M107 39 64 14 21 39v50l43 25 43-25" fill="none" stroke="#1b1b18" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="m84 47 20 17-20 17" fill="none" stroke="#f04438" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="m82 46.558 30 17.442-30 17.442" fill="none" stroke="#f04438" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>
