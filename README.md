@@ -66,6 +66,19 @@ Until the first registry release, install the public Git repository directly:
 npm install --save-dev git+https://github.com/ehsuun/callsign.git
 ```
 
+The install also places Callsign's agent-neutral skill at
+`.agents/skills/callsign/SKILL.md`. Skills-compatible coding agents can then
+recognize a spoken callsign and resolve it to source without product-specific
+prompting. The installer only writes inside the consuming repository and will
+not replace an unmanaged skill with the same name.
+
+To repair the managed skill, or deliberately replace a conflicting local copy:
+
+```sh
+npx callsign install-skill
+npx callsign install-skill --force
+```
+
 Create `.callsign/config.json`:
 
 ```json

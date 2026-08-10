@@ -8,6 +8,7 @@ import {
 	normalizeSourceAddress,
 	sourceKeyFor,
 } from '../dist/sourceAddresses.js';
+import { installCallsignSkill } from '../scripts/install-skill.mjs';
 
 const CONFIG_PATH = join('.callsign', 'config.json');
 
@@ -133,6 +134,12 @@ function print(value) {
 
 async function main() {
 	const [command = 'status', ...args] = process.argv.slice(2);
+	if (command === 'install-skill') {
+		print(await installCallsignSkill(process.cwd(), {
+			force: args.includes('--force'),
+		}));
+		return;
+	}
 	const { projectRoot, sourceIndexFile, sourceIndex, runtime } = await readProjectState();
 	const session = runtime?.session ?? null;
 

@@ -7,6 +7,8 @@
 	"files": [
 		"bin",
 		"dist",
+		"scripts/install-skill.mjs",
+		"skills/callsign/SKILL.md",
 		"src",
 		"README.md"
 	],
@@ -35,6 +37,7 @@
 		"prebuild": "node scripts/clean-dist.mjs",
 		"build": "tsc -p tsconfig.build.json",
 		"prepare": "npm run build",
+		"postinstall": "node scripts/install-skill.mjs",
 		"site:verify": "node scripts/verify-site.mjs",
 		"test": "npm run build && vitest run",
 		"typecheck": "tsc -p tsconfig.json --noEmit",
