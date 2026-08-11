@@ -1,0 +1,71 @@
+:root {
+	font-family: "Helvetica Neue", Arial, sans-serif;
+	background: #fffaf3;
+	color: #1b1b18;
+	font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button { font: inherit; }
+
+.example-shell {
+	width: min(1180px, calc(100% - 32px));
+	margin: 16px auto;
+	border: 1px solid #ddd7ce;
+}
+
+header {
+	min-height: 64px;
+	padding: 0 24px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 1px solid #ddd7ce;
+	color: #8d8980;
+	font: 650 10px/1 ui-monospace, monospace;
+	letter-spacing: .12em;
+}
+
+header a { display: flex; align-items: center; gap: 10px; color: #1b1b18; text-decoration: none; }
+.example-intro { padding: 54px 44px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: end; }
+.example-intro p { margin: 0; color: #65635d; font-size: 15px; line-height: 1.6; }
+.example-intro > div > p { color: #f62440; font: 650 10px/1 ui-monospace, monospace; letter-spacing: .14em; }
+h1 { margin: 24px 0 0; font-size: clamp(42px, 6vw, 72px); font-weight: 500; line-height: .96; letter-spacing: -.055em; }
+kbd { padding: 2px 5px; border: 1px solid #bdb6ab; border-radius: 4px; color: #1b1b18; font: 600 12px/1 ui-monospace, monospace; }
+
+.framework-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid #ddd7ce; }
+.framework-tabs button {
+	min-height: 58px;
+	padding: 0 22px;
+	border: 0;
+	border-right: 1px solid #ddd7ce;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: #fff2db;
+	color: #65635d;
+	font-weight: 600;
+	cursor: pointer;
+}
+.framework-tabs button:last-child { border-right: 0; }
+.framework-tabs button span { color: #8d8980; font: 600 10px/1 ui-monospace, monospace; }
+.framework-tabs button[aria-selected="true"] { background: #f62440; color: #fffaf3; }
+.framework-tabs button[aria-selected="true"] span { color: #fffaf3; opacity: .72; }
+
+.framework-frame { padding: 22px; background: #fff2db; }
+.frame-meta { min-height: 36px; display: flex; justify-content: space-between; align-items: start; color: #65635d; font: 600 9px/1 ui-monospace, monospace; letter-spacing: .08em; }
+.frame-meta span:last-child { display: flex; gap: 7px; align-items: center; }
+.frame-meta i { width: 6px; height: 6px; background: #42a56f; }
+iframe { width: 100%; height: 570px; display: block; border: 1px solid #ddd7ce; background: #fffaf3; }
+
+@media (max-width: 700px) {
+	.example-shell { width: 100%; margin: 0; border-inline: 0; }
+	header > span { display: none; }
+	.example-intro { padding: 42px 22px; grid-template-columns: 1fr; gap: 28px; }
+	.framework-tabs button { padding: 0 12px; }
+	.framework-tabs button span { display: none; }
+	.framework-frame { padding: 10px; }
+	.frame-meta { display: grid; gap: 8px; padding: 4px; }
+	iframe { height: 640px; }
+}

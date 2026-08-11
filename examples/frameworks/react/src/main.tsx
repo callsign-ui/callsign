@@ -1,0 +1,13 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from './App';
+import '../../shared.css';
+
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+
+if (import.meta.env.DEV) {
+	void import('@callsign-ui/callsign/react').then(({ startCallsignInspector }) => {
+		startCallsignInspector();
+		document.documentElement.dataset.callsignReady = 'true';
+	});
+}

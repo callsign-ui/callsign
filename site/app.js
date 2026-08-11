@@ -7,6 +7,15 @@ const resolvedAddress = document.querySelector('#resolved-address');
 const resolvedSource = document.querySelector('#resolved-source');
 const copyButton = document.querySelector('#copy-install');
 const installCommand = document.querySelector('#install-command');
+const frameworkTabs = [...document.querySelectorAll('[data-framework-tab]')];
+const frameworkFilenames = [...document.querySelectorAll('[data-framework-filename]')];
+const frameworkDefaultTarget = document.querySelector('[data-address="cedar orbit title"]');
+
+const frameworkSources = {
+  svelte: { directory: 'svelte', extension: 'svelte' },
+  react: { directory: 'react', extension: 'tsx' },
+  vue: { directory: 'vue', extension: 'vue' },
+};
 
 const siteTargets = [
   ['.site-header', 'cabin header frame', '14:3'],
@@ -80,11 +89,32 @@ outline && document.body.append(outline);
 let active = false;
 let pinnedTarget = null;
 let currentTarget = null;
+let activeFramework = 'svelte';
+
+function frameworkSource(source, framework) {
+  const option = frameworkSources[framework];
+  if (!option || !source.startsWith('src/lib/')) return source;
+  const filename = source.split('/').at(-1)?.replace(/\.[^.]+$/, '');
+  return filename ? `src/${option.directory}/${filename}.${option.extension}` : source;
+}
+
+function selectFramework(framework) {
+  const option = frameworkSources[framework];
+  if (!option) return;
+  activeFramework = framework;
+  for (const tab of frameworkTabs) {
+    tab.setAttribute('aria-selected', String(tab.dataset.frameworkTab === framework));
+  }
+  for (const filename of frameworkFilenames) {
+    filename.textContent = `${filename.dataset.frameworkFilename}.${option.extension}`;
+  }
+  showTarget(currentTarget ?? frameworkDefaultTarget);
+}
 
 function targetDetails(target) {
   return {
     address: target.dataset.address ?? 'unknown callsign',
-    source: target.dataset.source ?? 'source unavailable',
+    source: frameworkSource(target.dataset.source ?? 'source unavailable', activeFramework),
     line: target.dataset.line ?? '0:0',
   };
 }
@@ -128,6 +158,10 @@ startButton?.addEventListener('click', () => {
   setActive(!active);
 });
 
+for (const tab of frameworkTabs) {
+  tab.addEventListener('click', () => selectFramework(tab.dataset.frameworkTab));
+}
+
 for (const target of targets) {
   const reveal = () => {
     if (active && !pinnedTarget) showTarget(target);
@@ -135,6 +169,7 @@ for (const target of targets) {
   target.addEventListener('pointerenter', reveal);
   target.addEventListener('focus', reveal);
   target.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('#start-demo')) return;
     if (!active) return;
     event.preventDefault();
     event.stopPropagation();

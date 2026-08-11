@@ -1,6 +1,9 @@
 node_modules/
 dist/
 .callsign/
+!examples/frameworks/*/.callsign/
+examples/frameworks/*/.callsign/*
+!examples/frameworks/*/.callsign/config.json
 .artifacts/
 coverage/
 *.tgz
