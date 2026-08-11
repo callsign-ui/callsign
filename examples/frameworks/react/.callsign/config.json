@@ -1,0 +1,8 @@
+{
+	"schemaVersion": 1,
+	"projectId": "callsign-framework-react",
+	"addressVersion": "voice-v1",
+	"addressSalt": "callsign-framework-react-v1",
+	"sourceIndexFile": ".callsign/source-index.json",
+	"runtimeFile": ".callsign/runtime/active.json"
+}

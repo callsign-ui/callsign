@@ -16,12 +16,14 @@ const [html, css, script, logo] = await Promise.all(
 const requirements = [
 	[html.includes('Everything in your interface gets a name.'), 'hero promise'],
 	[(html.match(/data-demo-target/g) ?? []).length >= 20, 'representative interactive target depth'],
+	[(html.match(/data-framework-tab/g) ?? []).length === 3, 'three-framework switcher'],
 	[html.toLowerCase().includes('apache 2.0'), 'license disclosure'],
 	[css.includes('@media (max-width: 720px)'), 'mobile layout'],
 	[css.includes('prefers-reduced-motion'), 'reduced-motion behavior'],
 	[script.includes("querySelectorAll('[data-demo-target]')"), 'demo behavior'],
 	[script.includes('const siteTargets = ['), 'page-wide source model'],
 	[script.includes("classList.toggle('is-inspecting'"), 'page-wide activation state'],
+	[script.includes('function selectFramework(framework)'), 'framework source switching'],
 	[logo.includes('<svg'), 'vector logo'],
 ];
 

@@ -1,12 +1,27 @@
 {
 	"name": "@callsign-ui/callsign",
 	"version": "0.1.0",
-	"description": "Stable, speakable source addresses for Svelte interfaces",
+	"description": "Stable, speakable source addresses for Svelte, React, and Vue interfaces",
 	"license": "Apache-2.0",
 	"type": "module",
 	"files": [
 		"bin",
 		"dist",
+		"examples/frameworks/index.html",
+		"examples/frameworks/mark.svg",
+		"examples/frameworks/server.mjs",
+		"examples/frameworks/shared.css",
+		"examples/frameworks/shell.css",
+		"examples/frameworks/shell.js",
+		"examples/frameworks/react/.callsign/config.json",
+		"examples/frameworks/react/index.html",
+		"examples/frameworks/react/src",
+		"examples/frameworks/svelte/.callsign/config.json",
+		"examples/frameworks/svelte/index.html",
+		"examples/frameworks/svelte/src",
+		"examples/frameworks/vue/.callsign/config.json",
+		"examples/frameworks/vue/index.html",
+		"examples/frameworks/vue/src",
 		"scripts/install-skill.mjs",
 		"skills/callsign/SKILL.md",
 		"src",
@@ -28,6 +43,30 @@
 			"types": "./dist/svelteVite.d.ts",
 			"import": "./dist/svelteVite.js"
 		},
+		"./svelte/vite": {
+			"types": "./dist/svelteVite.d.ts",
+			"import": "./dist/svelteVite.js"
+		},
+		"./svelte/source": {
+			"types": "./dist/svelte.d.ts",
+			"import": "./dist/svelte.js"
+		},
+		"./react": {
+			"types": "./dist/reactBootstrap.d.ts",
+			"import": "./dist/reactBootstrap.js"
+		},
+		"./react/vite": {
+			"types": "./dist/reactVite.d.ts",
+			"import": "./dist/reactVite.js"
+		},
+		"./vue": {
+			"types": "./dist/vueBootstrap.d.ts",
+			"import": "./dist/vueBootstrap.js"
+		},
+		"./vue/vite": {
+			"types": "./dist/vueVite.d.ts",
+			"import": "./dist/vueVite.js"
+		},
 		"./dom-selection": {
 			"types": "./dist/domSelection.d.ts",
 			"import": "./dist/domSelection.js"
@@ -38,13 +77,17 @@
 		"build": "tsc -p tsconfig.build.json",
 		"prepare": "npm run build",
 		"postinstall": "node scripts/install-skill.mjs",
+		"example:frameworks": "npm run build && node examples/frameworks/server.mjs",
+		"package:verify": "node scripts/verify-package.mjs",
 		"site:verify": "node scripts/verify-site.mjs",
 		"test": "npm run build && vitest run",
 		"typecheck": "tsc -p tsconfig.json --noEmit",
-		"verify": "npm run typecheck && npm test && npm run site:verify"
+		"verify": "npm run typecheck && npm test && npm run site:verify && npm run package:verify"
 	},
 	"keywords": [
 		"svelte",
+		"react",
+		"vue",
 		"vite",
 		"devtools",
 		"source-map",
@@ -52,15 +95,39 @@
 		"voice"
 	],
 	"peerDependencies": {
+		"react": "^18.0.0 || ^19.0.0",
 		"svelte": "^5.0.0",
-		"vite": "^6.0.0 || ^7.0.0"
+		"vite": "^6.0.0 || ^7.0.0",
+		"vue": "^3.4.0 || ^3.5.0"
+	},
+	"peerDependenciesMeta": {
+		"react": {
+			"optional": true
+		},
+		"svelte": {
+			"optional": true
+		},
+		"vue": {
+			"optional": true
+		}
+	},
+	"dependencies": {
+		"typescript": "^5.9.3"
 	},
 	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "^6.2.4",
 		"@types/node": "^24.0.0",
+		"@types/react": "^19.2.18",
+		"@types/react-dom": "^19.2.4",
+		"@vitejs/plugin-react": "^5.2.0",
+		"@vitejs/plugin-vue": "^6.0.8",
+		"playwright": "^1.62.1",
+		"react": "^19.2.8",
+		"react-dom": "^19.2.8",
 		"svelte": "^5.41.0",
-		"typescript": "^5.9.3",
 		"vite": "^7.1.10",
-		"vitest": "^4.0.10"
+		"vitest": "^4.0.10",
+		"vue": "^3.5.41"
 	},
 	"engines": {
 		"node": ">=20"

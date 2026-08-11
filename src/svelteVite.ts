@@ -17,6 +17,8 @@ export function callsign(options: CallsignOptions): Plugin {
 		projectId: options.projectId,
 		projectRoot: options.projectRoot,
 		sourceRoot: options.runtimeSourceRoot ?? options.sourceRoot,
+		clientModuleId: '@callsign-ui/callsign/svelte',
+		handlesFile: (file) => file.endsWith('.svelte'),
 		...(options.sourceIndexFile ? { sourceIndexFile: options.sourceIndexFile } : {}),
 		...(options.runtimeFile ? { runtimeFile: options.runtimeFile } : {}),
 		buildSourceIndex: (changedFile) => sourceIndex.build(changedFile),

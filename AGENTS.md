@@ -6,7 +6,7 @@ consumer application.
 
 - The framework-neutral DOM inspector, address compiler, transport, and CLI are
   the core.
-- Svelte 5 and Vite are the only supported integration in the current release.
+- Svelte 5, React 18/19, and Vue 3 are supported through Vite 6 or 7 adapters.
 - Add another framework only through explicit source-index and runtime-provenance
   adapters; do not infer source from DOM selectors or private runtime guessing.
 - Development instrumentation must never enter a consumer production bundle.

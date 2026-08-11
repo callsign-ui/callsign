@@ -19,6 +19,9 @@ export interface CallsignVitePluginOptions {
 	readonly sourceIndexFile?: string;
 	readonly runtimeFile?: string;
 	readonly buildSourceIndex?: (changedFile?: string) => Promise<UiSourceAddressIndex>;
+	readonly clientModuleId?: string;
+	readonly handlesFile?: (file: string) => boolean;
+	readonly instrumentSource?: (source: string, file: string) => string | null;
 }
 
 function send(response: ServerResponse, status: number, body: string): void {
@@ -150,10 +153,11 @@ export function callsignVitePlugin(
 
 	return {
 		name: 'callsign-development-bridge',
+		enforce: 'pre',
 		config() {
 			return {
 				optimizeDeps: {
-					exclude: ['@callsign-ui/callsign/svelte'],
+					exclude: options.clientModuleId ? [options.clientModuleId] : [],
 				},
 			};
 		},
@@ -169,8 +173,15 @@ export function callsignVitePlugin(
 				? `export default ${clientConfig()};`
 				: null;
 		},
+		transform(source, id) {
+			if (!development || !options.instrumentSource) return null;
+			const file = id.split('?')[0] ?? id;
+			if (options.handlesFile && !options.handlesFile(file)) return null;
+			const code = options.instrumentSource(source, file);
+			return code === null ? null : { code, map: null };
+		},
 		async handleHotUpdate(context) {
-			if (!development || !context.file.endsWith('.svelte')) return;
+			if (!development || (options.handlesFile && !options.handlesFile(context.file))) return;
 			await rebuildSourceIndex(context.file);
 			context.server.ws.send({
 				type: 'custom',

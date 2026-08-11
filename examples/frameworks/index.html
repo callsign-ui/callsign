@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Callsign framework examples</title>
+		<link rel="icon" href="/mark.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/shell.css" />
+		<script type="module" src="/shell.js"></script>
+	</head>
+	<body>
+		<main class="example-shell">
+			<header>
+				<a href="https://callsign-ui.github.io/callsign/" aria-label="Callsign home">
+					<img src="/mark.svg" width="34" height="34" alt="" />
+					<span>CALLSIGN</span>
+				</a>
+				<span>ONE INTERFACE · THREE FRAMEWORKS</span>
+			</header>
+
+			<section class="example-intro">
+				<div>
+					<p>LIVE ADAPTER PROOF</p>
+					<h1>The same interface,<br />authored three ways.</h1>
+				</div>
+				<p>Choose a framework, focus the example, and press <kbd>Shift I</kbd>. Every tab runs its real framework compiler, Callsign source index, browser inspector, and local resolution bridge.</p>
+			</section>
+
+			<div class="framework-tabs" role="tablist" aria-label="Framework example">
+				<button type="button" role="tab" aria-selected="true" data-framework="svelte">Svelte <span>.svelte</span></button>
+				<button type="button" role="tab" aria-selected="false" data-framework="react">React <span>.tsx</span></button>
+				<button type="button" role="tab" aria-selected="false" data-framework="vue">Vue <span>.vue</span></button>
+			</div>
+
+			<section class="framework-frame" aria-live="polite">
+				<div class="frame-meta">
+					<span id="active-adapter">@callsign-ui/callsign/svelte</span>
+					<span><i></i> DEV SERVER CONNECTED</span>
+				</div>
+				<iframe id="framework-preview" title="Svelte Callsign example" src="about:blank"></iframe>
+			</section>
+		</main>
+	</body>
+</html>
