@@ -6,17 +6,30 @@ const requiredFiles = [
 	'site/app.js',
 	'site/callsign-mark.svg',
 	'site/core/addressVocabulary.js',
+	'site/core/addressVocabulary.js.map',
 	'site/core/sourceAddresses.js',
+	'site/core/sourceAddresses.js.map',
 ];
 
 await Promise.all(requiredFiles.map((file) => access(file)));
 
-const [html, css, script, logo, siteVocabulary, siteAddresses] = await Promise.all(
+const [
+	html,
+	css,
+	script,
+	logo,
+	siteVocabulary,
+	siteVocabularyMap,
+	siteAddresses,
+	siteAddressesMap,
+] = await Promise.all(
 	requiredFiles.map((file) => readFile(file, 'utf8')),
 );
-const [builtVocabulary, builtAddresses] = await Promise.all([
+const [builtVocabulary, builtVocabularyMap, builtAddresses, builtAddressesMap] = await Promise.all([
 	readFile('dist/addressVocabulary.js', 'utf8'),
+	readFile('dist/addressVocabulary.js.map', 'utf8'),
 	readFile('dist/sourceAddresses.js', 'utf8'),
+	readFile('dist/sourceAddresses.js.map', 'utf8'),
 ]);
 
 const requirements = [
@@ -32,7 +45,9 @@ const requirements = [
 	[!html.includes('data-address='), 'no hand-authored semantic addresses'],
 	[!script.includes('dataset.address'), 'no semantic address fallback'],
 	[siteVocabulary === builtVocabulary, 'current address vocabulary'],
+	[siteVocabularyMap === builtVocabularyMap, 'current address vocabulary source map'],
 	[siteAddresses === builtAddresses, 'current source address compiler'],
+	[siteAddressesMap === builtAddressesMap, 'current source address compiler source map'],
 	[script.includes("classList.toggle('is-inspecting'"), 'page-wide activation state'],
 	[script.includes('function selectFramework(framework)'), 'framework source switching'],
 	[logo.includes('<svg'), 'vector logo'],
