@@ -20,9 +20,16 @@ import {
 import { callsign as callsignReact } from '../src/reactVite.js';
 import { callsign as callsignSvelte } from '../src/svelteVite.js';
 import { callsign as callsignVue } from '../src/vueVite.js';
+import { SOURCE_ADDRESS_WORDS } from '../src/addressVocabulary.js';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const executeFile = promisify(execFile);
+const addressWords = new Set<string>(SOURCE_ADDRESS_WORDS);
+
+function expectSpeakableAddress(address: string | null): asserts address is string {
+	expect(address).toMatch(/^[a-z]+ [a-z]+ [a-z]+$/);
+	for (const word of address?.split(' ') ?? []) expect(addressWords.has(word)).toBe(true);
+}
 
 interface FrameworkCase {
 	readonly name: 'svelte' | 'react' | 'vue';
@@ -347,6 +354,8 @@ describe('public framework switcher', () => {
 			await page.goto(server.resolvedUrls?.local[0] ?? '');
 
 			await page.getByRole('tab', { name: /React/ }).click();
+			const reactAddress = await page.locator('#resolved-address').textContent();
+			expectSpeakableAddress(reactAddress);
 			await expect.poll(() => page?.locator('#resolved-source').textContent()).toBe(
 				'src/react/ReviewTitle.tsx:14:3',
 			);
@@ -355,15 +364,25 @@ describe('public framework switcher', () => {
 			await expect.poll(() => page?.locator('#resolved-source').textContent()).toBe(
 				'src/react/ReviewTitle.tsx:14:3',
 			);
+			await page.locator('.sample-icon').hover();
+			const menuAddress = await page.locator('#resolved-address').textContent();
+			expectSpeakableAddress(menuAddress);
+			expect(menuAddress).not.toMatch(/\b(header|menu|role)\b/);
+			await page.locator('.sample-topline strong').hover();
 
 			await page.getByRole('tab', { name: /Vue/ }).click();
+			const vueAddress = await page.locator('#resolved-address').textContent();
+			expectSpeakableAddress(vueAddress);
 			await expect.poll(() => page?.locator('#resolved-source').textContent()).toBe(
 				'src/vue/ReviewTitle.vue:14:3',
 			);
 			await page.getByRole('tab', { name: /Svelte/ }).click();
+			const svelteAddress = await page.locator('#resolved-address').textContent();
+			expectSpeakableAddress(svelteAddress);
 			await expect.poll(() => page?.locator('#resolved-source').textContent()).toBe(
 				'src/svelte/ReviewTitle.svelte:14:3',
 			);
+			expect(new Set([reactAddress, vueAddress, svelteAddress]).size).toBe(3);
 		} finally {
 			await closePage(page);
 			await closeServer(server);

@@ -1,3 +1,5 @@
+import { compileSourceAddressIndex, sourceKeyFor } from './core/sourceAddresses.js';
+
 const demo = document.querySelector('#demo');
 const startButton = document.querySelector('#start-demo');
 const state = document.querySelector('#demo-state');
@@ -9,76 +11,75 @@ const copyButton = document.querySelector('#copy-install');
 const installCommand = document.querySelector('#install-command');
 const frameworkTabs = [...document.querySelectorAll('[data-framework-tab]')];
 const frameworkFilenames = [...document.querySelectorAll('[data-framework-filename]')];
-const frameworkDefaultTarget = document.querySelector('[data-address="cedar orbit title"]');
+const frameworkDefaultTarget = document.querySelector('.sample-topline strong');
 
 const frameworkSources = {
-  svelte: { directory: 'svelte', extension: 'svelte' },
-  react: { directory: 'react', extension: 'tsx' },
-  vue: { directory: 'vue', extension: 'vue' },
+  svelte: { directory: 'svelte', extension: 'svelte', salt: 'callsign-public-svelte-v1' },
+  react: { directory: 'react', extension: 'tsx', salt: 'callsign-public-react-v1' },
+  vue: { directory: 'vue', extension: 'vue', salt: 'callsign-public-vue-v1' },
 };
 
 const siteTargets = [
-  ['.site-header', 'cabin header frame', '14:3'],
-  ['.site-header .brand', 'coral brand link', '15:5'],
-  ['.header-meta', 'linen support matrix', '19:5'],
-  ['.header-link', 'river github link', '23:5'],
-  ['.hero-copy', 'paper hero panel', '29:7'],
-  ['.eyebrow', 'peach inspector eyebrow', '30:9'],
-  ['#hero-title', 'cedar hero title', '31:9'],
-  ['.hero-summary', 'wheat hero summary', '32:9'],
-  ['.hero-actions', 'garden action group', '33:9'],
-  ['#start-demo', 'coral demo trigger', '34:11'],
-  ['.hero-actions .button-secondary', 'stone install link', '35:11'],
-  ['.hero-note', 'quiet runtime note', '37:9'],
-  ['.demo-header', 'orbit demo header', '41:9'],
-  ['.demo-index', 'amber demo index', '44:15'],
-  ['.demo-header > div > span:last-child', 'linen demo title', '45:15'],
-  ['.demo-state', 'coral inspector state', '47:13'],
-  ['#demo-stage', 'silver demo stage', '50:11'],
-  ['.resolver', 'pearl resolver panel', '96:11'],
-  ['.resolver-command', 'moss resolver command', '97:13'],
-  ['.resolver-result', 'cobalt source result', '98:13'],
-  ['.demo-disclosure', 'quiet model disclosure', '100:11'],
-  ['.method', 'garden method section', '105:7'],
-  ['.section-heading', 'paper method header', '106:9'],
-  ['.method .section-index', 'amber method index', '107:11'],
-  ['#method-title', 'cedar method title', '108:11'],
-  ['.method-list', 'silver method list', '110:9'],
-  ['.method-list li:nth-child(1)', 'coral point card', '111:11'],
-  ['.method-list li:nth-child(1) strong', 'wheat point title', '111:36'],
-  ['.method-list li:nth-child(1) p', 'linen point summary', '111:57'],
-  ['.method-list li:nth-child(2)', 'cobalt say card', '112:11'],
-  ['.method-list li:nth-child(2) strong', 'peach say title', '112:36'],
-  ['.method-list li:nth-child(2) p', 'river say summary', '112:55'],
-  ['.method-list li:nth-child(3)', 'garden resolve card', '113:11'],
-  ['.method-list li:nth-child(3) strong', 'stone resolve title', '113:36'],
-  ['.method-list li:nth-child(3) p', 'quiet resolve summary', '113:59'],
-  ['.install', 'orbit install section', '117:7'],
-  ['.install-copy', 'paper install panel', '118:9'],
-  ['.install .section-index', 'amber install index', '119:11'],
-  ['#install-title', 'coral shortcut title', '120:11'],
-  ['.install-copy > p', 'wheat install summary', '121:11'],
-  ['.text-link', 'river guide link', '122:11'],
-  ['.code-panel', 'silver code panel', '124:9'],
-  ['.code-panel-header', 'linen terminal header', '125:11'],
-  ['#copy-install', 'peach copy action', '125:67'],
-  ['.code-panel pre:nth-of-type(1)', 'cobalt install command', '126:11'],
-  ['.code-panel pre:nth-of-type(2)', 'garden config example', '128:11'],
-  ['.truth-strip', 'paper guarantees strip', '138:7'],
-  ['.truth-strip div:nth-child(1)', 'coral runtime fact', '139:9'],
-  ['.truth-strip div:nth-child(2)', 'amber lookup fact', '140:9'],
-  ['.truth-strip div:nth-child(3)', 'cobalt license fact', '141:9'],
-  ['footer', 'quiet footer frame', '146:5'],
-  ['footer .brand', 'garden footer brand', '147:7'],
-  ['footer p', 'linen footer promise', '148:7'],
-  ['footer > a:last-child', 'river license link', '149:7'],
+  ['.site-header', '14:3'],
+  ['.site-header .brand', '15:5'],
+  ['.header-meta', '19:5'],
+  ['.header-link', '23:5'],
+  ['.hero-copy', '29:7'],
+  ['.eyebrow', '30:9'],
+  ['#hero-title', '31:9'],
+  ['.hero-summary', '32:9'],
+  ['.hero-actions', '33:9'],
+  ['#start-demo', '34:11'],
+  ['.hero-actions .button-secondary', '35:11'],
+  ['.hero-note', '37:9'],
+  ['.demo-header', '41:9'],
+  ['.demo-index', '44:15'],
+  ['.demo-header > div > span:last-child', '45:15'],
+  ['.demo-state', '47:13'],
+  ['#demo-stage', '50:11'],
+  ['.resolver', '96:11'],
+  ['.resolver-command', '97:13'],
+  ['.resolver-result', '98:13'],
+  ['.demo-disclosure', '100:11'],
+  ['.method', '105:7'],
+  ['.section-heading', '106:9'],
+  ['.method .section-index', '107:11'],
+  ['#method-title', '108:11'],
+  ['.method-list', '110:9'],
+  ['.method-list li:nth-child(1)', '111:11'],
+  ['.method-list li:nth-child(1) strong', '111:36'],
+  ['.method-list li:nth-child(1) p', '111:57'],
+  ['.method-list li:nth-child(2)', '112:11'],
+  ['.method-list li:nth-child(2) strong', '112:36'],
+  ['.method-list li:nth-child(2) p', '112:55'],
+  ['.method-list li:nth-child(3)', '113:11'],
+  ['.method-list li:nth-child(3) strong', '113:36'],
+  ['.method-list li:nth-child(3) p', '113:59'],
+  ['.install', '117:7'],
+  ['.install-copy', '118:9'],
+  ['.install .section-index', '119:11'],
+  ['#install-title', '120:11'],
+  ['.install-copy > p', '121:11'],
+  ['.text-link', '122:11'],
+  ['.code-panel', '124:9'],
+  ['.code-panel-header', '125:11'],
+  ['#copy-install', '125:67'],
+  ['.code-panel pre:nth-of-type(1)', '126:11'],
+  ['.code-panel pre:nth-of-type(2)', '128:11'],
+  ['.truth-strip', '138:7'],
+  ['.truth-strip div:nth-child(1)', '139:9'],
+  ['.truth-strip div:nth-child(2)', '140:9'],
+  ['.truth-strip div:nth-child(3)', '141:9'],
+  ['footer', '146:5'],
+  ['footer .brand', '147:7'],
+  ['footer p', '148:7'],
+  ['footer > a:last-child', '149:7'],
 ];
 
-for (const [selector, address, line] of siteTargets) {
+for (const [selector, line] of siteTargets) {
   const target = document.querySelector(selector);
   if (!target || target.hasAttribute('data-demo-target')) continue;
   target.setAttribute('data-demo-target', '');
-  target.dataset.address = address;
   target.dataset.source = 'site/index.html';
   target.dataset.line = line;
 }
@@ -98,6 +99,60 @@ function frameworkSource(source, framework) {
   return filename ? `src/${option.directory}/${filename}.${option.extension}` : source;
 }
 
+function sourceAnchor(target, framework) {
+  const projectRelativeFile = frameworkSource(
+    target.dataset.source ?? 'source unavailable',
+    framework,
+  );
+  const [line = '0', column = '0'] = (target.dataset.line ?? '0:0').split(':');
+  return {
+    projectRelativeFile,
+    line: Number.parseInt(line, 10),
+    column: Number.parseInt(column, 10),
+  };
+}
+
+function compileTargets(selectedTargets, projectId, addressSalt, framework) {
+  return compileSourceAddressIndex({
+    projectId,
+    addressVersion: 'voice-v1',
+    addressSalt,
+    sources: selectedTargets.map((target) => sourceAnchor(target, framework)),
+  });
+}
+
+const siteOnlyTargets = targets.filter(
+  (target) => !(target.dataset.source ?? '').startsWith('src/lib/'),
+);
+const frameworkOnlyTargets = targets.filter(
+  (target) => (target.dataset.source ?? '').startsWith('src/lib/'),
+);
+const siteAddressIndex = compileTargets(
+  siteOnlyTargets,
+  'callsign-public-site',
+  'callsign-public-site-v1',
+  'svelte',
+);
+const frameworkAddressIndexes = Object.fromEntries(
+  Object.entries(frameworkSources).map(([framework, option]) => [
+    framework,
+    compileTargets(
+      frameworkOnlyTargets,
+      `callsign-public-${framework}`,
+      option.salt,
+      framework,
+    ),
+  ]),
+);
+
+function targetAddress(target, framework) {
+  const usesFrameworkSource = (target.dataset.source ?? '').startsWith('src/lib/');
+  const index = usesFrameworkSource ? frameworkAddressIndexes[framework] : siteAddressIndex;
+  if (!index) return 'unknown callsign';
+  return index.addressBySourceKey[sourceKeyFor(sourceAnchor(target, framework))]
+    ?? 'unknown callsign';
+}
+
 function selectFramework(framework) {
   const option = frameworkSources[framework];
   if (!option) return;
@@ -113,7 +168,7 @@ function selectFramework(framework) {
 
 function targetDetails(target) {
   return {
-    address: target.dataset.address ?? 'unknown callsign',
+    address: targetAddress(target, activeFramework),
     source: frameworkSource(target.dataset.source ?? 'source unavailable', activeFramework),
     line: target.dataset.line ?? '0:0',
   };
@@ -213,3 +268,5 @@ copyButton?.addEventListener('click', async () => {
   copyButton.textContent = 'COPIED';
   window.setTimeout(() => { copyButton.textContent = 'COPY'; }, 1400);
 });
+
+selectFramework(activeFramework);

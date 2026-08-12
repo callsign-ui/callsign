@@ -76,10 +76,11 @@
 		"prebuild": "node scripts/clean-dist.mjs",
 		"build": "tsc -p tsconfig.build.json",
 		"prepare": "npm run build",
+		"sync:site-core": "npm run build && node scripts/sync-site-core.mjs",
 		"postinstall": "node scripts/install-skill.mjs",
 		"example:frameworks": "npm run build && node examples/frameworks/server.mjs",
 		"package:verify": "node scripts/verify-package.mjs",
-		"site:verify": "node scripts/verify-site.mjs",
+		"site:verify": "npm run build && node scripts/verify-site.mjs",
 		"test": "npm run build && vitest run",
 		"typecheck": "tsc -p tsconfig.json --noEmit",
 		"verify": "npm run typecheck && npm test && npm run site:verify && npm run package:verify"
