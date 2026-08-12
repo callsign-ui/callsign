@@ -5,13 +5,19 @@ const requiredFiles = [
 	'site/styles.css',
 	'site/app.js',
 	'site/callsign-mark.svg',
+	'site/core/addressVocabulary.js',
+	'site/core/sourceAddresses.js',
 ];
 
 await Promise.all(requiredFiles.map((file) => access(file)));
 
-const [html, css, script, logo] = await Promise.all(
+const [html, css, script, logo, siteVocabulary, siteAddresses] = await Promise.all(
 	requiredFiles.map((file) => readFile(file, 'utf8')),
 );
+const [builtVocabulary, builtAddresses] = await Promise.all([
+	readFile('dist/addressVocabulary.js', 'utf8'),
+	readFile('dist/sourceAddresses.js', 'utf8'),
+]);
 
 const requirements = [
 	[html.includes('Everything in your interface gets a name.'), 'hero promise'],
@@ -22,6 +28,11 @@ const requirements = [
 	[css.includes('prefers-reduced-motion'), 'reduced-motion behavior'],
 	[script.includes("querySelectorAll('[data-demo-target]')"), 'demo behavior'],
 	[script.includes('const siteTargets = ['), 'page-wide source model'],
+	[script.includes("from './core/sourceAddresses.js'"), 'real address compiler'],
+	[!html.includes('data-address='), 'no hand-authored semantic addresses'],
+	[!script.includes('dataset.address'), 'no semantic address fallback'],
+	[siteVocabulary === builtVocabulary, 'current address vocabulary'],
+	[siteAddresses === builtAddresses, 'current source address compiler'],
 	[script.includes("classList.toggle('is-inspecting'"), 'page-wide activation state'],
 	[script.includes('function selectFramework(framework)'), 'framework source switching'],
 	[logo.includes('<svg'), 'vector logo'],
